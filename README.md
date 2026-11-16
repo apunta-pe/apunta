@@ -1,0 +1,79 @@
+# Apunta
+
+**El cuaderno de fiados de tu negocio, con intereses calculados al día.**
+
+Aplicación web multi-tienda para que pequeños comercios (bodegas, panaderías, carnicerías, peluquerías, etc.) controlen la cuenta corriente de los créditos que dan a sus clientes: compras a fin de mes o en cuotas (método francés vencido ordinario), intereses compensatorios y moratorios, y listados de pago en cada fecha de corte.
+
+Trabajo final del curso **SI642 Finanzas e Ingeniería Económica**, UPC, ciclo 2026-20.
+
+## Tecnologías
+
+| Capa | Tecnología |
+|---|---|
+| Frontend | React + Vite + TypeScript, Tailwind CSS, shadcn/ui, React Router, TanStack Query |
+| Backend | Node.js 20 + Express + TypeScript, Zod, JWT + bcrypt |
+| Lógica financiera | Módulo propio `backend/src/finanzas/` con `decimal.js` y `date-fns` |
+| Base de datos | PostgreSQL (Neon) con Prisma |
+| Pruebas | Vitest + Supertest |
+| Despliegue | Vercel (frontend), Render (backend) |
+
+## Estructura
+
+```
+apunta/
+├── frontend/              React + Vite
+├── backend/
+│   ├── src/
+│   │   ├── finanzas/      Motor financiero puro y sus pruebas
+│   │   ├── modulos/       auth, tiendas, productos, clientes, compras, listados, pagos
+│   │   └── comun/         middlewares, errores, bitácora
+│   └── prisma/            esquema, migraciones y seed
+├── docs/                  reglas de negocio, decisiones, plan de trabajo, uso de IA
+└── .github/               CI y plantillas
+```
+
+## Cómo correrlo en local
+
+Requisitos: Node.js 20 o superior.
+
+```bash
+# Backend (http://localhost:3000)
+cd backend
+cp .env.example .env      # completar los valores
+npm install
+npm run dev
+
+# Frontend (http://localhost:5173)
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Pruebas del backend: `cd backend && npm test`.
+
+## Forma de trabajo
+
+- Nadie sube directo a `main`. Cada tarea va en su rama (`feat/compras`, `fix/mora`) y entra por Pull Request con al menos una aprobación.
+- Mensajes de commit con [Conventional Commits](https://www.conventionalcommits.org/es/): `feat:`, `fix:`, `docs:`, `test:`.
+- Las tareas viven en GitHub Issues y en el tablero del proyecto.
+- Nunca subir claves ni contraseñas: van en `.env`, que está ignorado por git.
+- Todo uso de IA se registra en [`docs/uso-ia.md`](docs/uso-ia.md); el informe lo exige.
+
+## Documentación
+
+- [Reglas de negocio](docs/reglas-de-negocio.md)
+- [Decisiones de diseño](docs/decisiones.md)
+- [Plan de trabajo](docs/plan-de-trabajo.md)
+- [Registro de uso de IA](docs/uso-ia.md)
+
+## Equipo
+
+| Integrante | Rol Scrum | Enfoque |
+|---|---|---|
+| Diego | Scrum Master | Integración, autenticación y despliegue |
+| Jhoan | Product Owner | Backlog, pantallas de administración y ayuda |
+| Jeffrey | Developer | Base de datos y API |
+| Juan | Developer | Frontend |
+| Mateo | Developer | Motor financiero |
+| Mamuttean | Developer | Pruebas y despliegue |

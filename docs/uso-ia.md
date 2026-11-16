@@ -1,0 +1,10 @@
+# Registro de uso de IA
+
+El enunciado exige declarar todo uso de IA: qué se pidió, a qué herramienta, qué se aceptó, qué se corrigió y por qué, el porcentaje de apoyo y el integrante que fue el puente. Si no se declara y el profesor lo detecta, **todo el grupo recibe cero**.
+
+Cada integrante agrega una fila cada vez que usa IA. Diego consolida esta tabla en el informe final.
+
+| Fecha | Integrante | Herramienta | Parte del sistema | Qué se pidió | Qué se aceptó | Qué se corrigió y por qué | % apoyo |
+|---|---|---|---|---|---|---|---|
+| 16/11/2026 | Diego | Claude (Opus 5.5) | Definición del stack, reglas de negocio y plan de trabajo | Proponer tecnologías, reglas de negocio y reparto de actividades | [completar] | [completar] | [__] |
+| 16/11/2026 | Diego | Claude (Opus 5.5) | Estructura inicial del repositorio | Crear el monorepo, la documentación, el CI y las plantillas | [completar] | [completar] | [__] |
