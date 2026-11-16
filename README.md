@@ -65,6 +65,7 @@ Pruebas del backend: `cd backend && npm test`.
 - [Reglas de negocio](docs/reglas-de-negocio.md)
 - [Decisiones de diseño](docs/decisiones.md)
 - [Plan de trabajo](docs/plan-de-trabajo.md)
+- [API](docs/api.md)
 - [Registro de uso de IA](docs/uso-ia.md)
 
 ## Equipo
