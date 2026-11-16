@@ -8,3 +8,4 @@ Cada integrante agrega una fila cada vez que usa IA. Diego consolida esta tabla 
 |---|---|---|---|---|---|---|---|
 | 16/11/2026 | Diego | Claude (Opus 5.5) | Definición del stack, reglas de negocio y plan de trabajo | Proponer tecnologías, reglas de negocio y reparto de actividades | [completar] | [completar] | [__] |
 | 16/11/2026 | Diego | Claude (Opus 5.5) | Estructura inicial del repositorio | Crear el monorepo, la documentación, el CI y las plantillas | [completar] | [completar] | [__] |
+| 16/11/2026 | Diego | Claude (Opus 5.5) | Módulo de autenticación (backend) | Implementar login con JWT, roles, middleware de autorización, pruebas y documentación de la API | [completar] | [completar] | [__] |
