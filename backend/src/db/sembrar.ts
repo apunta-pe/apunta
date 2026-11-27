@@ -15,7 +15,14 @@ import { clientes, listadosPago, productos, tiendas, usuarios } from './esquema.
 
 cargarEntorno();
 
-const { db, cerrar } = await conectar();
+let conexion;
+try {
+  conexion = await conectar();
+} catch (e) {
+  console.error((e as Error).message);
+  process.exit(1);
+}
+const { db, cerrar } = conexion;
 await asegurarAdministrador(db, process.env.ADMIN_USERNAME ?? 'admin', process.env.ADMIN_PASSWORD ?? 'admin123');
 
 const [existe] = await db.select({ id: tiendas.id }).from(tiendas).where(eq(tiendas.ruc, '20123456789'));

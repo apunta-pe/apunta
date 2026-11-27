@@ -17,6 +17,7 @@ import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
 import pg from 'pg';
+import { tomarCandado } from './candado.js';
 import * as esquema from './esquema.js';
 
 export type BaseDeDatos = PgDatabase<PgQueryResultHKT, typeof esquema>;
@@ -50,11 +51,31 @@ export async function conectar(url = process.env.DATABASE_URL ?? './.datos'): Pr
     return { db: db as unknown as BaseDeDatos, cerrar: () => pool.end() };
   }
 
+  if (url.startsWith('memory://')) {
+    const cliente = new PGlite(url);
+    const db = drizzlePglite(cliente, { schema: esquema });
+    await migratePglite(db, { migrationsFolder: CARPETA_MIGRACIONES });
+    return { db: db as unknown as BaseDeDatos, cerrar: () => cliente.close() };
+  }
+
   // Una carpeta relativa se toma desde backend/, sin importar desde dónde se lance el servidor.
-  const cliente = new PGlite(url.startsWith('memory://') ? url : resolve(RAIZ_BACKEND, url));
-  const db = drizzlePglite(cliente, { schema: esquema });
-  await migratePglite(db, { migrationsFolder: CARPETA_MIGRACIONES });
-  return { db: db as unknown as BaseDeDatos, cerrar: () => cliente.close() };
+  const carpeta = resolve(RAIZ_BACKEND, url);
+  const soltar = tomarCandado(carpeta);
+  try {
+    const cliente = new PGlite(carpeta);
+    const db = drizzlePglite(cliente, { schema: esquema });
+    await migratePglite(db, { migrationsFolder: CARPETA_MIGRACIONES });
+    return {
+      db: db as unknown as BaseDeDatos,
+      cerrar: async () => {
+        await cliente.close();
+        soltar();
+      },
+    };
+  } catch (e) {
+    soltar();
+    throw e;
+  }
 }
 
 /** Base de datos vacía en memoria, con las migraciones aplicadas. Para pruebas. */

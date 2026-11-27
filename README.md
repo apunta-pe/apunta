@@ -51,7 +51,7 @@ npm install
 npm run dev
 ```
 
-No hace falta instalar PostgreSQL: en local los datos se guardan en `backend/.datos` con PGlite. En el primer arranque se crea el administrador del sistema con `ADMIN_USERNAME` y `ADMIN_PASSWORD`.
+No hace falta instalar PostgreSQL: en local los datos se guardan en `backend/.datos` con PGlite. Esa carpeta solo puede abrirla un proceso a la vez: detenga el backend (Ctrl + C) antes de correr `npm run db:sembrar`. Si la base local se daña, borre `backend/.datos` y vuelva a sembrar. En el primer arranque se crea el administrador del sistema con `ADMIN_USERNAME` y `ADMIN_PASSWORD`.
 
 Datos de demostración con los casos del informe: `cd backend && npm run db:sembrar`. Crea la tienda (`rosa` / `rosa12345`) y dos clientes (`maria` / `maria12345`, `juan` / `juan12345`). Son claves de demostración: no usarlas en producción.
 
