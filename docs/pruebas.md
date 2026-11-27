@@ -15,7 +15,7 @@ Se ejecutan en cada push y Pull Request (GitHub Actions, `.github/workflows/ci.y
 | Frontend | `frontend/src/*.test.ts` | Formatos de montos, fechas y tasas; manejo de errores y sesión del cliente HTTP |
 
 ```bash
-cd backend && npm test     # 75 pruebas
+cd backend && npm test     # 78 pruebas
 cd frontend && npm test    # 8 pruebas
 ```
 

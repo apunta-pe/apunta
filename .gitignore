@@ -12,7 +12,7 @@ coverage/
 .idea/
 
 # Base de datos local de desarrollo (PGlite)
-.datos*/
+.datos*
 
 # Configuración local de herramientas
 .claude/

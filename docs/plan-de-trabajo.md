@@ -2,7 +2,7 @@
 
 ## Estado al 26/11/2026
 
-El software está completo en `main`: motor financiero, base de datos, API (tiendas, productos, clientes, compras, listados, pagos, mi cuenta, bitácora) y frontend con todas las pantallas. Hay 83 pruebas automáticas (ver `docs/pruebas.md`). Por el atraso del Sprint 1, el desarrollo pendiente se reasignó a Diego; la rama de Juan (layout y pantalla de clientes) se integró y su diseño es la base del frontend.
+El software está completo en `main`: motor financiero, base de datos, API (tiendas, productos, clientes, compras, listados, pagos, mi cuenta, bitácora) y frontend con todas las pantallas. Hay 86 pruebas automáticas (ver `docs/pruebas.md`). Por el atraso del Sprint 1, el desarrollo pendiente se reasignó a Diego; la rama de Juan (layout y pantalla de clientes) se integró y su diseño es la base del frontend.
 
 **Pendiente con el equipo:**
 
