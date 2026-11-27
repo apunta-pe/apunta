@@ -130,3 +130,15 @@ describe('Protección contra fuerza bruta', () => {
     expect(res.headers['x-content-type-options']).toBe('nosniff');
   });
 });
+
+describe('CORS', () => {
+  it('acepta el frontend configurado y cualquier puerto de localhost, pero no otros sitios', async () => {
+    process.env.FRONTEND_URL = 'https://apunta.vercel.app';
+    const app = crearApp(e.db);
+    const origen = async (o: string) => (await request(app).get('/api/health').set('Origin', o)).headers['access-control-allow-origin'];
+    expect(await origen('https://apunta.vercel.app')).toBe('https://apunta.vercel.app');
+    expect(await origen('http://localhost:5174')).toBe('http://localhost:5174');
+    expect(await origen('https://sitio-malicioso.com')).toBeUndefined();
+    delete process.env.FRONTEND_URL;
+  });
+});
