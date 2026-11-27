@@ -2,27 +2,16 @@
 
 Registro de decisiones que afectan los cálculos o el alcance. Una decisión pendiente se resuelve en equipo (o con el profesor) antes de programar la parte afectada.
 
-## Pendientes
+## Tomadas para el Hito 2 (26/11/2026)
 
-### D-01. Método de conteo de días
-
-El informe dice "días calendario" (fórmula 5), pero el enunciado exige meses de 30 días. Los casos de prueba del informe dan el mismo resultado con ambos métodos, pero difieren cuando intervienen meses de 31 días o febrero.
-
-- **Propuesta:** conteo 30/360, coherente con el mes comercial de 30 días.
-- **Afecta:** RN-09, RN-10, RN-13 y `determinarCiclo`.
-- **Decide:** el equipo, confirmando con el profesor.
-
-### D-02. Moneda
-
-Cada cliente tiene una moneda de crédito, pero cada producto tiene un solo precio.
-
-- **Propuesta:** la tienda define su moneda y sus clientes operan en esa moneda, sin conversión.
-- **Afecta:** modelo de Tienda, Cliente y Producto.
-
-### D-03. Generación del listado de pago
-
-- **Propuesta:** generarlo bajo demanda. Al consultar un listado, si el corte ya pasó y no existe, el sistema lo calcula y lo guarda. Render gratuito suspende el servidor, así que una tarea programada no es confiable.
-- **Afecta:** módulo de listados.
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-01 | Los días se cuentan con la convención **30/360 europea**: todos los meses tienen 30 días y el día 31 cuenta como 30 (`dias360` en `finanzas/fechas.ts`). | El enunciado exige base de 360 días y mes comercial de 30. Los casos de prueba del informe dan los mismos resultados. |
+| D-02 | La **tienda define su moneda** (PEN o USD) y sus clientes y productos operan en ella, sin conversión. | Evita mezclar monedas en un mismo listado de pago. |
+| D-03 | El **listado de pago se genera bajo demanda**: al consultarlo, si el corte ya pasó y no existe, se calcula y se guarda. | Un servidor gratuito se suspende sin tráfico; una tarea programada no es confiable. |
+| D-08 | Las fechas viajan como texto `AAAA-MM-DD` y las fechas-hora como `AAAA-MM-DDTHH:mm`, en hora de Lima. | `Date` de JavaScript corre los días al cambiar de zona horaria. |
+| D-09 | Las tasas se guardan en porcentaje con 7 decimales; los cálculos usan la tasa con toda su precisión y `decimal.js`. Los montos se redondean a 2 decimales (mitad hacia arriba) en cada paso. | Anexo A del enunciado. |
+| D-10 | En cuotas, la última cuota absorbe la diferencia de redondeo para que el saldo cierre en 0,00. | Informe, caso 1. |
 
 ## Tomadas (desde el Hito 1)
 
