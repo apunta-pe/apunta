@@ -35,7 +35,7 @@ apunta/
 
 ## Cómo correrlo en local
 
-Requisitos: Node.js 20 o superior.
+Requisitos: Node.js 22 o superior.
 
 ```bash
 # Backend (http://localhost:3000)
@@ -55,7 +55,7 @@ No hace falta instalar PostgreSQL: en local los datos se guardan en `backend/.da
 
 Datos de demostración con los casos del informe: `cd backend && npm run db:sembrar`. Crea la tienda (`rosa` / `rosa12345`) y dos clientes (`maria` / `maria12345`, `juan` / `juan12345`). Son claves de demostración: no usarlas en producción.
 
-Pruebas del backend: `cd backend && npm test` (cada prueba usa una base de datos en memoria).
+Pruebas: `cd backend && npm test` (cada prueba usa una base de datos en memoria) y `cd frontend && npm test`.
 
 Si cambias `src/db/esquema.ts`, genera la migración con `npm run db:generar` y súbela junto con el cambio.
 
@@ -73,6 +73,8 @@ Si cambias `src/db/esquema.ts`, genera la migración con `npm run db:generar` y 
 - [Decisiones de diseño](docs/decisiones.md)
 - [Plan de trabajo](docs/plan-de-trabajo.md)
 - [API](docs/api.md)
+- [Validación y pruebas](docs/pruebas.md)
+- [Despliegue](docs/despliegue.md)
 - [Registro de uso de IA](docs/uso-ia.md)
 
 ## Equipo

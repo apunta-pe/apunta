@@ -1,0 +1,23 @@
+# Blueprint de Render para el backend (API). Se revisa y aplica junto con el equipo.
+services:
+  - type: web
+    name: apunta-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL # URL de PostgreSQL de Neon (con ?sslmode=require)
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL # URL del frontend en Vercel, para CORS
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

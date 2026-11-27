@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "db:generar": "drizzle-kit generate",
     "db:sembrar": "tsx src/db/sembrar.ts",
-    "typecheck": "tsc -p tsconfig.check.json"
+    "typecheck": "tsc -p tsconfig.check.json",
+    "sembrar:produccion": "node dist/db/sembrar.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",
@@ -37,5 +38,8 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
