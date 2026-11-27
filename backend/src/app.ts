@@ -29,7 +29,17 @@ export function crearApp(db: BaseDeDatos, { reloj = ahoraLima, intentosLogin = 1
   // El frontend está en otro dominio (Vercel): se permite leer las respuestas desde otros orígenes.
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-  app.use(cors({ origin: process.env.FRONTEND_URL ?? '*' }));
+  // Orígenes permitidos: los de FRONTEND_URL (separados por comas) y cualquier puerto de localhost,
+  // porque Vite cambia de puerto (5174, 5175…) si el 5173 está ocupado. Sin FRONTEND_URL, todos.
+  const permitidos = (process.env.FRONTEND_URL ?? '').split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+  app.use(
+    cors({
+      origin: (origen, listo) => {
+        const ok = !origen || !permitidos.length || permitidos.includes(origen) || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origen);
+        listo(null, ok);
+      },
+    }),
+  );
   app.use(express.json());
 
   app.get('/api/health', (_req, res) => {
