@@ -53,6 +53,8 @@ npm run dev
 
 No hace falta instalar PostgreSQL: en local los datos se guardan en `backend/.datos` con PGlite. En el primer arranque se crea el administrador del sistema con `ADMIN_USERNAME` y `ADMIN_PASSWORD`.
 
+Datos de demostración con los casos del informe: `cd backend && npm run db:sembrar`. Crea la tienda (`rosa` / `rosa12345`) y dos clientes (`maria` / `maria12345`, `juan` / `juan12345`). Son claves de demostración: no usarlas en producción.
+
 Pruebas del backend: `cd backend && npm test` (cada prueba usa una base de datos en memoria).
 
 Si cambias `src/db/esquema.ts`, genera la migración con `npm run db:generar` y súbela junto con el cambio.
