@@ -10,14 +10,10 @@ import { asegurarAdministrador } from '../modulos/auth/usuarios.db.js';
 import { hashearClave } from '../modulos/auth/auth.servicio.js';
 import type { UsuarioSesion } from '../modulos/auth/auth.tipos.js';
 import { generarListados, registrarCompra, registrarPago } from '../modulos/creditos/creditos.servicio.js';
-import { conectar } from './conexion.js';
+import { cargarEntorno, conectar } from './conexion.js';
 import { clientes, listadosPago, productos, tiendas, usuarios } from './esquema.js';
 
-try {
-  process.loadEnvFile();
-} catch {
-  // Sin .env
-}
+cargarEntorno();
 
 const { db, cerrar } = await conectar();
 await asegurarAdministrador(db, process.env.ADMIN_USERNAME ?? 'admin', process.env.ADMIN_PASSWORD ?? 'admin123');

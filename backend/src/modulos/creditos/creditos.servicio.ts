@@ -291,7 +291,7 @@ export async function generarListados(db: BaseDeDatos, cliente: Cliente, ahora: 
     .from(compras)
     .where(and(eq(compras.clienteId, cliente.id), eq(compras.modalidad, 'FIN_MES'), eq(compras.estado, 'PENDIENTE')));
   const cuotasPendientes = await db
-    .select({ cuota: cuotas, fechaHoraCompra: compras.fechaHora })
+    .select({ cuota: cuotas, fechaHoraCompra: compras.fechaHora, nCuotas: compras.nCuotas })
     .from(cuotas)
     .innerJoin(compras, eq(cuotas.compraId, compras.id))
     .where(and(eq(compras.clienteId, cliente.id), eq(cuotas.estado, 'PENDIENTE')));
@@ -313,17 +313,17 @@ export async function generarListados(db: BaseDeDatos, cliente: Cliente, ahora: 
         .map((c) => ({
           compraId: c.id,
           cuotaId: null,
-          concepto: `Compra del ${c.fechaHora.slice(0, 10)} (${c.diasGracia} días)`,
+          concepto: `Compra a fin de mes (interés por ${c.diasGracia} días)`,
           fecha: c.fechaHora,
           capital: c.montoTotal,
           interes: c.interes ?? '0.00',
         })),
       ...cuotasPendientes
         .filter(({ cuota }) => cuota.fechaVencimiento === fechaPago)
-        .map(({ cuota, fechaHoraCompra }) => ({
+        .map(({ cuota, fechaHoraCompra, nCuotas }) => ({
           compraId: cuota.compraId,
           cuotaId: cuota.id,
-          concepto: `Cuota ${cuota.numero} de la compra del ${fechaHoraCompra.slice(0, 10)}`,
+          concepto: `Cuota ${cuota.numero} de ${nCuotas} (compra en cuotas)`,
           fecha: fechaHoraCompra,
           capital: cuota.amortizacion,
           interes: cuota.interes,
