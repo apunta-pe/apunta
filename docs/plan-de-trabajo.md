@@ -1,5 +1,27 @@
 # Plan de trabajo (Hito 2)
 
+## Estado al 26/11/2026
+
+El software está completo en `main`: motor financiero, base de datos, API (tiendas, productos, clientes, compras, listados, pagos, mi cuenta, bitácora) y frontend con todas las pantallas. Hay 80 pruebas automáticas (ver `docs/pruebas.md`). Por el atraso del Sprint 1, el desarrollo pendiente se reasignó a Diego; la rama de Juan (layout y pantalla de clientes) se integró y su diseño es la base del frontend.
+
+**Pendiente con el equipo:**
+
+| Tarea | Responsable sugerido |
+|---|---|
+| Desplegar (Neon, Render, Vercel) siguiendo `docs/despliegue.md` | Diego con Mamuttean |
+| Probar la aplicación desplegada con la lista de verificación y reportar defectos en Issues | Mamuttean, Jhoan |
+| Informe final, sección 9: a) conectividad, c) código fuente | Diego |
+| Informe final, sección 9: b) base de datos (modelo en `backend/src/db/esquema.ts`) | Jeffrey |
+| Informe final, sección 9: d) ayuda y asistencia (página Ayuda de la app) | Jhoan |
+| Informe final, sección 9: e) validación y pruebas (`docs/pruebas.md`) | Mamuttean |
+| Revisar los cálculos en pantalla contra el Excel del Hito 1 | Mateo |
+| Presentación final y video (máx. 20 min) | Mamuttean, Juan |
+| Completar `docs/uso-ia.md` con el uso real de cada uno | Todos |
+
+Todos deben poder explicar el sistema en la exposición: correr el proyecto en local (README) y repasar `docs/reglas-de-negocio.md`.
+
+## Plan original
+
 Dos sprints de una semana. Confirmar la fecha exacta de entrega de la semana 15; si es antes del 29/11, todo se adelanta.
 
 ## Sprint 1 (16 al 22 de noviembre): la base
