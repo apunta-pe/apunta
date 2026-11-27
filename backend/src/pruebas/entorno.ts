@@ -3,7 +3,7 @@
  * la app de Express y atajos para crear usuarios e iniciar sesión.
  */
 import request from 'supertest';
-import { crearApp } from '../app.js';
+import { crearApp, type OpcionesApp } from '../app.js';
 import { conectarEnMemoria, type BaseDeDatos } from '../db/conexion.js';
 import { usuarios } from '../db/esquema.js';
 import { hashearClave } from '../modulos/auth/auth.servicio.js';
@@ -20,9 +20,9 @@ export interface Entorno {
   sesion(username: string, clave: string): Promise<string>;
 }
 
-export async function crearEntorno(): Promise<Entorno> {
+export async function crearEntorno(opciones: OpcionesApp = {}): Promise<Entorno> {
   const conexion = await conectarEnMemoria();
-  const app = crearApp(conexion.db);
+  const app = crearApp(conexion.db, opciones);
   return {
     db: conexion.db,
     app,

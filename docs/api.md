@@ -74,6 +74,42 @@ El precio de lista (crédito) debe ser mayor o igual al precio al contado.
 
 Campos del cliente: `nroDocumento` (DNI, 8 dígitos), `nombres`, `apellidos`, `telefono?`, `direccion?`, `tipoTasa` (`NOMINAL` \| `EFECTIVA`), `tasa` (porcentaje anual, hasta 7 decimales), `capitalizacionDias` (obligatorio si es nominal), `tipoTasaMora`, `tasaMora`, `capitalizacionMoraDias`, `limiteCredito`, `maxMeses` (1 a 36), `diaCorte` y `diaPago` (1 a 31, distintos), `horaCorte` (`HH:mm`, por defecto `23:59`) y `pactoCapitalizacion` (obligatorio para comprar en cuotas, D-04). La moneda es la de la tienda (D-02).
 
+## Compras (`ADMIN_TIENDA`)
+
+| Método y ruta | Descripción |
+|---|---|
+| `POST /api/compras/simular` | Calcula la compra sin guardarla (para mostrar el plan antes de confirmar) |
+| `POST /api/compras` | Registra la compra: `{ clienteId, items: [{ productoId, cantidad }], modalidad: "FIN_MES" \| "CUOTAS", nCuotas?, fechaHora? }` |
+| `GET /api/compras?clienteId=` | Compras del cliente, de la más reciente a la más antigua |
+| `GET /api/compras/:id` | Detalle con productos y cronograma de cuotas |
+| `GET /api/estado-cuenta/:clienteId` | Límite, deuda vigente, disponible, TEA, TEA moratoria y próximas cuotas |
+
+- `fechaHora` (`AAAA-MM-DDTHH:mm`, hora de Lima) es opcional: por defecto es el momento actual. Sirve para registrar una compra anotada antes; no puede ser futura ni caer en un ciclo cuyo listado ya se emitió.
+- Se usa el precio de lista (RN-08). Se rechaza si supera el crédito disponible (RN-06), si las cuotas superan los meses máximos (RN-07), si el cliente no pactó la capitalización (D-04) o si un producto no admite la modalidad.
+- Respuesta: ciclo (`fechaCorteCiclo`, `fechaPagoCiclo`), `diasGracia`, `tea` y, según la modalidad, `interes` (fin de mes) o `montoCapitalizado` y `cuotas` (método francés).
+
+## Listados de pago (`ADMIN_TIENDA`)
+
+| Método y ruta | Descripción |
+|---|---|
+| `GET /api/listados[?clienteId=]` | Genera los listados cuyo corte ya pasó (D-03) y los devuelve; sin `clienteId`, los de toda la tienda |
+| `GET /api/listados/:id[?fecha=AAAA-MM-DD]` | Detalle con las compras y cuotas ordenadas por fecha. Si no está pagado, `aPagar` indica los días de mora, la mora y el total a pagar en `fecha` (por defecto, hoy) |
+
+## Pagos (`ADMIN_TIENDA`)
+
+| Método y ruta | Descripción |
+|---|---|
+| `POST /api/pagos` | `{ listadoId, fechaPago, monto }`. El monto debe ser exactamente el total más la mora (RN-14). Devuelve la imputación: `interesMora`, `interesCompensatorio`, `capital` (RN-15) |
+| `GET /api/pagos[?clienteId=]` | Pagos registrados |
+
+## Mi cuenta (`CLIENTE`)
+
+`GET /api/mi-cuenta` (estado de cuenta), `GET /api/mi-cuenta/compras`, `GET /api/mi-cuenta/compras/:id`, `GET /api/mi-cuenta/listados`, `GET /api/mi-cuenta/listados/:id[?fecha=]`, `GET /api/mi-cuenta/pagos`. Cada cliente solo ve su propia cuenta.
+
+## Bitácora (`ADMIN_SISTEMA`, `ADMIN_TIENDA`)
+
+`GET /api/bitacora`: las últimas 200 operaciones (la tienda solo ve las suyas).
+
 ## Cómo proteger una ruta (para quien programa un módulo)
 
 ```ts
