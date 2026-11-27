@@ -1,13 +1,11 @@
 import express from 'express';
 import cors from 'cors';
+import { registrarEnBitacora } from './comun/bitacora.js';
 import { manejadorDeErrores } from './comun/errores.js';
-import { crearRutasAuth, type UsuarioRepositorio } from './modulos/auth/index.js';
+import type { BaseDeDatos } from './db/conexion.js';
+import { crearRutasAuth, UsuariosDb } from './modulos/auth/index.js';
 
-export interface Dependencias {
-  usuarios: UsuarioRepositorio;
-}
-
-export function crearApp(deps: Dependencias) {
+export function crearApp(db: BaseDeDatos) {
   const app = express();
 
   app.use(cors({ origin: process.env.FRONTEND_URL ?? '*' }));
@@ -17,9 +15,12 @@ export function crearApp(deps: Dependencias) {
     res.json({ status: 'ok', servicio: 'apunta-backend' });
   });
 
-  app.use('/api/auth', crearRutasAuth(deps.usuarios));
-  // Aquí se montan los routers de los demás módulos (tiendas, productos, clientes, compras, listados, pagos).
-  // Las rutas protegidas usan: router.use(autenticar, autorizar('ADMIN_TIENDA'))
+  app.use(
+    '/api/auth',
+    crearRutasAuth(new UsuariosDb(db), (usuario) =>
+      registrarEnBitacora(db, { usuario, operacion: 'INICIAR_SESION', entidad: 'usuario', entidadId: usuario.id }),
+    ),
+  );
 
   app.use(manejadorDeErrores);
   return app;
