@@ -1,4 +1,4 @@
-import type { BaseDeDatos } from '../db/conexion.js';
+import type { Ejecutor } from '../db/conexion.js';
 import { bitacora } from '../db/esquema.js';
 import type { UsuarioSesion } from '../modulos/auth/auth.tipos.js';
 
@@ -12,7 +12,7 @@ export interface EventoBitacora {
 }
 
 /** Registra una operación en la bitácora (RN-16). Usar dentro de la misma transacción del cambio. */
-export async function registrarEnBitacora(db: BaseDeDatos, e: EventoBitacora): Promise<void> {
+export async function registrarEnBitacora(db: Ejecutor, e: EventoBitacora): Promise<void> {
   await db.insert(bitacora).values({
     usuarioId: e.usuario?.id ?? null,
     tiendaId: e.tiendaId ?? e.usuario?.idTienda ?? null,

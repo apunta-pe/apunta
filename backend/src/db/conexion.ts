@@ -19,6 +19,9 @@ import pg from 'pg';
 import * as esquema from './esquema.js';
 
 export type BaseDeDatos = PgDatabase<PgQueryResultHKT, typeof esquema>;
+export type Transaccion = Parameters<Parameters<BaseDeDatos['transaction']>[0]>[0];
+/** La base de datos o una transacción en curso. */
+export type Ejecutor = BaseDeDatos | Transaccion;
 
 export interface Conexion {
   db: BaseDeDatos;
