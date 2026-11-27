@@ -36,6 +36,7 @@ describe('POST /api/auth/login', () => {
     expect(typeof res.body.token).toBe('string');
     expect(res.body.usuario).toMatchObject({ username: 'bodega', rol: 'ADMIN_TIENDA', idTienda, idCliente: null });
     expect(JSON.stringify(res.body)).not.toContain('passwordHash');
+    expect(res.body.tienda).toEqual({ razonSocial: 'Bodega Rosa', moneda: 'PEN' });
   });
 
   it('registra el inicio de sesión en la bitácora', async () => {
@@ -74,6 +75,7 @@ describe('GET /api/auth/me', () => {
     const res = await request(e.app).get('/api/auth/me').set('Authorization', await e.sesion('admin', 'clave-admin'));
     expect(res.status).toBe(200);
     expect(res.body.usuario.rol).toBe('ADMIN_SISTEMA');
+    expect(res.body.tienda).toBeNull();
   });
 
   it('rechaza una petición sin token', async () => {

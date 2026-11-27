@@ -1,13 +1,8 @@
 import { crearApp } from './app.js';
-import { conectar } from './db/conexion.js';
+import { cargarEntorno, conectar } from './db/conexion.js';
 import { asegurarAdministrador } from './modulos/auth/index.js';
 
-// Carga el .env en local. En producción las variables vienen del entorno.
-try {
-  process.loadEnvFile();
-} catch {
-  // Sin archivo .env: se usan las variables del entorno.
-}
+cargarEntorno();
 
 if (!process.env.JWT_SECRET) {
   console.error('Falta JWT_SECRET. Copie backend/.env.example a backend/.env y complételo.');

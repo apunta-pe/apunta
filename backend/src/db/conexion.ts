@@ -8,6 +8,7 @@
  *
  * En los tres casos se aplican las migraciones de la carpeta `drizzle/` al conectar.
  */
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
@@ -28,7 +29,18 @@ export interface Conexion {
   cerrar(): Promise<void>;
 }
 
-const CARPETA_MIGRACIONES = fileURLToPath(new URL('../../drizzle', import.meta.url));
+/** Carpeta backend/ (este archivo está en src/db o, compilado, en dist/db). */
+export const RAIZ_BACKEND = fileURLToPath(new URL('../../', import.meta.url));
+const CARPETA_MIGRACIONES = resolve(RAIZ_BACKEND, 'drizzle');
+
+/** Carga backend/.env si existe. En producción las variables vienen del entorno. */
+export function cargarEntorno(): void {
+  try {
+    process.loadEnvFile(resolve(RAIZ_BACKEND, '.env'));
+  } catch {
+    // Sin archivo .env.
+  }
+}
 
 export async function conectar(url = process.env.DATABASE_URL ?? './.datos'): Promise<Conexion> {
   if (/^postgres(ql)?:\/\//.test(url)) {
@@ -38,7 +50,8 @@ export async function conectar(url = process.env.DATABASE_URL ?? './.datos'): Pr
     return { db: db as unknown as BaseDeDatos, cerrar: () => pool.end() };
   }
 
-  const cliente = new PGlite(url);
+  // Una carpeta relativa se toma desde backend/, sin importar desde dónde se lance el servidor.
+  const cliente = new PGlite(url.startsWith('memory://') ? url : resolve(RAIZ_BACKEND, url));
   const db = drizzlePglite(cliente, { schema: esquema });
   await migratePglite(db, { migrationsFolder: CARPETA_MIGRACIONES });
   return { db: db as unknown as BaseDeDatos, cerrar: () => cliente.close() };

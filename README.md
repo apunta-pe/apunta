@@ -10,7 +10,7 @@ Trabajo final del curso **SI642 Finanzas e Ingeniería Económica**, UPC, ciclo 
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | React + Vite + TypeScript, Tailwind CSS, shadcn/ui, React Router, TanStack Query |
+| Frontend | React + Vite + TypeScript, React Router, CSS propio |
 | Backend | Node.js 20 + Express + TypeScript, Zod, JWT + bcrypt |
 | Lógica financiera | Módulo propio `backend/src/finanzas/` con `decimal.js` y `date-fns` |
 | Base de datos | PostgreSQL con Drizzle ORM: PGlite (PostgreSQL embebido) en local y en pruebas, Neon en producción |

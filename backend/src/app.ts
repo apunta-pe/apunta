@@ -1,8 +1,10 @@
 import express from 'express';
 import cors from 'cors';
+import { eq } from 'drizzle-orm';
 import { registrarEnBitacora } from './comun/bitacora.js';
 import { manejadorDeErrores } from './comun/errores.js';
 import type { BaseDeDatos } from './db/conexion.js';
+import { tiendas } from './db/esquema.js';
 import { ahoraLima } from './finanzas/fechas.js';
 import { crearRutasBitacora, crearRutasCreditos, crearRutasMiCuenta, type Reloj } from './modulos/creditos/creditos.rutas.js';
 import { crearRutasAuth, UsuariosDb } from './modulos/auth/index.js';
@@ -27,9 +29,15 @@ export function crearApp(db: BaseDeDatos, { reloj = ahoraLima }: OpcionesApp = {
 
   app.use(
     '/api/auth',
-    crearRutasAuth(new UsuariosDb(db), (usuario) =>
-      registrarEnBitacora(db, { usuario, operacion: 'INICIAR_SESION', entidad: 'usuario', entidadId: usuario.id }),
-    ),
+    crearRutasAuth(new UsuariosDb(db), {
+      alIniciarSesion: (usuario) =>
+        registrarEnBitacora(db, { usuario, operacion: 'INICIAR_SESION', entidad: 'usuario', entidadId: usuario.id }),
+      tiendaDe: async (usuario) => {
+        if (!usuario.idTienda) return null;
+        const [t] = await db.select({ razonSocial: tiendas.razonSocial, moneda: tiendas.moneda }).from(tiendas).where(eq(tiendas.id, usuario.idTienda));
+        return t ?? null;
+      },
+    }),
   );
 
   app.use('/api/tiendas', crearRutasTiendas(db));
