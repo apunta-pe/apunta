@@ -23,6 +23,8 @@ Respuesta `200`:
 
 Errores: `400` si falta el usuario o la clave; `401` con `"Usuario o clave incorrectos"` si el usuario no existe, la clave es incorrecta o la cuenta está dada de baja (mismo mensaje en los tres casos, a propósito).
 
+Por seguridad, tras 10 intentos fallidos desde la misma IP en 15 minutos, el login responde `429` hasta que pase ese tiempo (los intentos exitosos no cuentan).
+
 El token dura 8 horas. El frontend lo guarda y lo envía en cada petición:
 
 ```

@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import { eq } from 'drizzle-orm';
+import { rateLimit } from 'express-rate-limit';
+import helmet from 'helmet';
 import { registrarEnBitacora } from './comun/bitacora.js';
 import { manejadorDeErrores } from './comun/errores.js';
 import type { BaseDeDatos } from './db/conexion.js';
@@ -15,10 +17,17 @@ import { crearRutasTiendas } from './modulos/tiendas/tiendas.rutas.js';
 export interface OpcionesApp {
   /** Fecha y hora actuales en Lima. Las pruebas la reemplazan para fijar el "hoy". */
   reloj?: Reloj;
+  /** Intentos de inicio de sesión permitidos por IP cada 15 minutos (contra ataques de fuerza bruta). */
+  intentosLogin?: number;
 }
 
-export function crearApp(db: BaseDeDatos, { reloj = ahoraLima }: OpcionesApp = {}) {
+export function crearApp(db: BaseDeDatos, { reloj = ahoraLima, intentosLogin = 10 }: OpcionesApp = {}) {
   const app = express();
+
+  // Detrás del proxy de Render, para que el límite de intentos use la IP real del cliente.
+  app.set('trust proxy', 1);
+  // El frontend está en otro dominio (Vercel): se permite leer las respuestas desde otros orígenes.
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
   app.use(cors({ origin: process.env.FRONTEND_URL ?? '*' }));
   app.use(express.json());
@@ -27,6 +36,17 @@ export function crearApp(db: BaseDeDatos, { reloj = ahoraLima }: OpcionesApp = {
     res.json({ status: 'ok', servicio: 'apunta-backend' });
   });
 
+  app.use(
+    '/api/auth/login',
+    rateLimit({
+      windowMs: 15 * 60 * 1000,
+      limit: intentosLogin,
+      skipSuccessfulRequests: true,
+      standardHeaders: 'draft-8',
+      legacyHeaders: false,
+      message: { error: 'Demasiados intentos fallidos. Espere 15 minutos e intente de nuevo.' },
+    }),
+  );
   app.use(
     '/api/auth',
     crearRutasAuth(new UsuariosDb(db), {
