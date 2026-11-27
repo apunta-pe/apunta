@@ -13,7 +13,7 @@ Trabajo final del curso **SI642 Finanzas e Ingeniería Económica**, UPC, ciclo 
 | Frontend | React + Vite + TypeScript, Tailwind CSS, shadcn/ui, React Router, TanStack Query |
 | Backend | Node.js 20 + Express + TypeScript, Zod, JWT + bcrypt |
 | Lógica financiera | Módulo propio `backend/src/finanzas/` con `decimal.js` y `date-fns` |
-| Base de datos | PostgreSQL (Neon) con Prisma |
+| Base de datos | PostgreSQL con Drizzle ORM: PGlite (PostgreSQL embebido) en local y en pruebas, Neon en producción |
 | Pruebas | Vitest + Supertest |
 | Despliegue | Vercel (frontend), Render (backend) |
 
@@ -25,9 +25,10 @@ apunta/
 ├── backend/
 │   ├── src/
 │   │   ├── finanzas/      Motor financiero puro y sus pruebas
+│   │   ├── db/            Esquema (Drizzle) y conexión
 │   │   ├── modulos/       auth, tiendas, productos, clientes, compras, listados, pagos
 │   │   └── comun/         middlewares, errores, bitácora
-│   └── prisma/            esquema, migraciones y seed
+│   └── drizzle/           Migraciones SQL generadas
 ├── docs/                  reglas de negocio, decisiones, plan de trabajo, uso de IA
 └── .github/               CI y plantillas
 ```
@@ -50,7 +51,11 @@ npm install
 npm run dev
 ```
 
-Pruebas del backend: `cd backend && npm test`.
+No hace falta instalar PostgreSQL: en local los datos se guardan en `backend/.datos` con PGlite. En el primer arranque se crea el administrador del sistema con `ADMIN_USERNAME` y `ADMIN_PASSWORD`.
+
+Pruebas del backend: `cd backend && npm test` (cada prueba usa una base de datos en memoria).
+
+Si cambias `src/db/esquema.ts`, genera la migración con `npm run db:generar` y súbela junto con el cambio.
 
 ## Forma de trabajo
 

@@ -57,7 +57,6 @@ router.get('/', async (req, res) => {
 
 Los errores se lanzan con `throw new ErrorHttp(404, 'Cliente no encontrado')` (desde `comun/errores.ts`); el manejador central los convierte en la respuesta JSON.
 
-## Pendiente de integrar
+## Usuarios
 
-- **Usuarios en la base de datos (Jeffrey):** hoy el servidor arranca con un único administrador definido en `.env` (`ADMIN_USERNAME`, `ADMIN_PASSWORD`). Cuando exista el modelo `Usuario` en Prisma, hay que crear una clase que implemente `UsuarioRepositorio` (un solo método, `buscarPorUsername`) y pasarla a `crearApp` en `src/index.ts`. Las claves se guardan con `hashearClave`.
-- **Bitácora:** registrar los inicios de sesión cuando exista el módulo de bitácora.
+Los usuarios están en la tabla `usuarios`. En el primer arranque se crea el administrador del sistema con `ADMIN_USERNAME` y `ADMIN_PASSWORD` del `.env`. Un usuario no puede entrar si está dado de baja, ni si su tienda o su cliente fueron dados de baja. Cada inicio de sesión queda en la bitácora.

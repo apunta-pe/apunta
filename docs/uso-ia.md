@@ -10,3 +10,4 @@ Cada integrante agrega una fila cada vez que usa IA. Diego consolida esta tabla 
 | 16/11/2026 | Diego | Claude (Opus 5.5) | Estructura inicial del repositorio | Crear el monorepo, la documentación, el CI y las plantillas | [completar] | [completar] | [__] |
 | 16/11/2026 | Diego | Claude (Opus 5.5) | Módulo de autenticación (backend) | Implementar login con JWT, roles, middleware de autorización, pruebas y documentación de la API | [completar] | [completar] | [__] |
 | 26/11/2026 | Diego | Claude (Opus 5.5) | Motor financiero (`backend/src/finanzas`) | Implementar tasas, ciclo de corte y pago, método francés, mora e imputación, con las pruebas de los casos del informe | [completar] | [completar] | [__] |
+| 26/11/2026 | Diego | Claude (Opus 5.5) | Base de datos (`backend/src/db`) | Elegir y configurar Drizzle con PGlite, modelar las 11 entidades, conectar el login a la base de datos y agregar la bitácora | [completar] | [completar] | [__] |

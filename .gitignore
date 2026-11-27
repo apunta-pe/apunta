@@ -10,3 +10,6 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Base de datos local de desarrollo (PGlite)
+.datos*/

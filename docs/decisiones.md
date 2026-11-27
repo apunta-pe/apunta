@@ -11,6 +11,7 @@ Registro de decisiones que afectan los cálculos o el alcance. Una decisión pen
 | D-03 | El **listado de pago se genera bajo demanda**: al consultarlo, si el corte ya pasó y no existe, se calcula y se guarda. | Un servidor gratuito se suspende sin tráfico; una tarea programada no es confiable. |
 | D-08 | Las fechas viajan como texto `AAAA-MM-DD` y las fechas-hora como `AAAA-MM-DDTHH:mm`, en hora de Lima. | `Date` de JavaScript corre los días al cambiar de zona horaria. |
 | D-09 | Las tasas se guardan en porcentaje con 7 decimales; los cálculos usan la tasa con toda su precisión y `decimal.js`. Los montos se redondean a 2 decimales (mitad hacia arriba) en cada paso. | Anexo A del enunciado. |
+| D-11 | Base de datos con **Drizzle ORM** en lugar de Prisma. En local y en pruebas se usa **PGlite** (PostgreSQL embebido en Node); en producción, PostgreSQL (Neon) con la misma migración. | Nadie necesita instalar PostgreSQL ni Docker, y las pruebas corren contra un PostgreSQL real en memoria. |
 | D-10 | En cuotas, la última cuota absorbe la diferencia de redondeo para que el saldo cierre en 0,00. | Informe, caso 1. |
 
 ## Tomadas (desde el Hito 1)
