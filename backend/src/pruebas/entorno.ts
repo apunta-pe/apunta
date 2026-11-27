@@ -22,7 +22,8 @@ export interface Entorno {
 
 export async function crearEntorno(opciones: OpcionesApp = {}): Promise<Entorno> {
   const conexion = await conectarEnMemoria();
-  const app = crearApp(conexion.db, opciones);
+  // Las pruebas hacen muchos inicios de sesión: el límite de intentos se prueba aparte.
+  const app = crearApp(conexion.db, { intentosLogin: 1000, ...opciones });
   return {
     db: conexion.db,
     app,

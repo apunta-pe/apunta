@@ -9,13 +9,13 @@ Se ejecutan en cada push y Pull Request (GitHub Actions, `.github/workflows/ci.y
 | Suite | Archivo | Qué valida |
 |---|---|---|
 | Motor financiero | `backend/src/finanzas/casos.test.ts` | Casos 1, 2 y 3 del informe con sus valores exactos; ciclo de corte y pago, fin de mes, conteo 30/360 |
-| Autenticación | `backend/src/modulos/auth/auth.test.ts` | Login, token, roles, bloqueo de usuarios, tiendas y clientes dados de baja, bitácora |
+| Autenticación | `backend/src/modulos/auth/auth.test.ts` | Login, token, roles, bloqueo de usuarios, tiendas y clientes dados de baja, bitácora, límite de intentos fallidos, cabeceras de seguridad |
 | Tiendas, productos y clientes | `backend/src/modulos/maestros.test.ts` | Altas, bajas, validaciones (RUC, DNI, tasas, días) y aislamiento entre tiendas |
 | Créditos de punta a punta | `backend/src/modulos/creditos/creditos.test.ts` | Casos del informe recorridos por la API: compra, cronograma, listado, mora, pago e imputación; límite, meses máximos, ciclo cerrado, fecha futura |
 | Frontend | `frontend/src/*.test.ts` | Formatos de montos, fechas y tasas; manejo de errores y sesión del cliente HTTP |
 
 ```bash
-cd backend && npm test     # 72 pruebas
+cd backend && npm test     # 74 pruebas
 cd frontend && npm test    # 8 pruebas
 ```
 

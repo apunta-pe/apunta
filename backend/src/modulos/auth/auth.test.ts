@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import { eq } from 'drizzle-orm';
 import { manejadorDeErrores } from '../../comun/errores.js';
 import { bitacora, tiendas } from '../../db/esquema.js';
+import { crearApp } from '../../app.js';
 import { crearEntorno, type Entorno } from '../../pruebas/entorno.js';
 import { autenticar, autorizar } from './auth.middleware.js';
 
@@ -110,5 +111,22 @@ describe('autorizar(rol)', () => {
   it('devuelve 403 a otro rol', async () => {
     const res = await request(app).get('/solo-tienda').set('Authorization', await e.sesion('admin', 'clave-admin'));
     expect(res.status).toBe(403);
+  });
+});
+
+describe('Protección contra fuerza bruta', () => {
+  it('bloquea la IP tras varios intentos fallidos, pero no cuenta los exitosos', async () => {
+    const app = crearApp(e.db, { intentosLogin: 3 });
+    const intentar = (password: string) => request(app).post('/api/auth/login').send({ username: 'bodega', password });
+    expect((await intentar('clave-bodega')).status).toBe(200);
+    for (let i = 0; i < 3; i++) expect((await intentar('mala')).status).toBe(401);
+    const bloqueado = await intentar('clave-bodega');
+    expect(bloqueado.status).toBe(429);
+    expect(bloqueado.body.error).toMatch(/Demasiados intentos/);
+  });
+
+  it('envía cabeceras de seguridad', async () => {
+    const res = await request(e.app).get('/api/health');
+    expect(res.headers['x-content-type-options']).toBe('nosniff');
   });
 });
