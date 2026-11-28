@@ -38,6 +38,7 @@ El plan gratuito de Render suspende el servicio tras 15 minutos sin uso; la prim
 
 ## 3. Frontend (Vercel)
 
+0. El plan gratuito de Vercel no despliega repositorios privados de una organización: el repo `apunta-pe/apunta` es público.
 1. En Vercel: **Add New → Project**, elegir el repo y como **Root Directory** `frontend`.
 2. Framework: Vite (lo detecta solo). Variable de entorno: `VITE_API_URL=https://<servicio>.onrender.com`.
 3. Desplegar y abrir la URL.

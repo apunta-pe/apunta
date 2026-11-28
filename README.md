@@ -6,6 +6,13 @@ Aplicación web multi-tienda para que pequeños comercios (bodegas, panaderías,
 
 Trabajo final del curso **SI642 Finanzas e Ingeniería Económica**, UPC, ciclo 2026-20.
 
+## Aplicación publicada
+
+- Aplicación: <https://apunta-five.vercel.app>
+- API: <https://apunta-api.onrender.com/api/health>
+
+Cada push a `main` publica el cambio solo. El plan gratuito de Render suspende la API tras 15 minutos sin uso: la primera petición puede tardar hasta un minuto.
+
 ## Tecnologías
 
 | Capa | Tecnología |
