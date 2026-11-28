@@ -49,7 +49,14 @@ export async function conectar(url = process.env.DATABASE_URL ?? './.datos'): Pr
     // Neon corta las conexiones inactivas; sin este manejador, ese corte detendría el servidor.
     pool.on('error', (e) => console.error('Conexión inactiva cerrada por la base de datos:', e.message));
     const db = drizzlePg(pool, { schema: esquema });
-    await migratePg(db, { migrationsFolder: CARPETA_MIGRACIONES });
+    try {
+      await migratePg(db, { migrationsFolder: CARPETA_MIGRACIONES });
+    } catch (e) {
+      await pool.end();
+      // Drizzle solo informa la consulta fallida; el motivo (clave, host…) viene en `cause`.
+      const motivo = (e as { cause?: Error }).cause?.message || (e as Error).message;
+      throw new Error(`No se pudo conectar a PostgreSQL: ${motivo}`, { cause: e });
+    }
     return { db: db as unknown as BaseDeDatos, cerrar: () => pool.end() };
   }
 
