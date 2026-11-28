@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:00:00Z",
+  "title": "Design System: Apunta",
+  "extensions": {
+    "colorMeta": {
+      "carbon": { "role": "primary", "displayName": "Carbón violeta", "canonical": "oklch(33.1% 0.109 282)", "tonalRamp": ["#09081c", "#212041", "#3c3c6b", "#595998", "#797abd", "#9d9fd7", "#c2c5f1", "#e9ecff"] },
+      "carbon-hondo": { "role": "primary", "displayName": "Carbón hondo", "canonical": "oklch(27.3% 0.092 281)", "tonalRamp": ["#090919", "#21213d", "#3c3d65", "#5a5b8f", "#7a7cb3", "#9ea0cf", "#c3c6ea", "#eaecff"] },
+      "carbon-medio": { "role": "primary", "displayName": "Carbón medio", "canonical": "oklch(43.5% 0.120 283)", "tonalRamp": ["#09081d", "#211f44", "#3c3a6f", "#5a579d", "#7a79c2", "#9d9edb", "#c3c4f4", "#eaebff"] },
+      "carbon-tinte": { "role": "primary", "displayName": "Tinte carbón", "canonical": "oklch(94.4% 0.016 289)", "tonalRamp": ["#0b0b0e", "#252429", "#424148", "#616069", "#82818b", "#a5a4ac", "#c9c8cf", "#eeeef2"] },
+      "carbon-tinte-2": { "role": "primary", "displayName": "Tinte carbón 2", "canonical": "oklch(90.8% 0.027 290)", "tonalRamp": ["#0b0a0f", "#25242c", "#42404c", "#615f6f", "#828091", "#a5a3b1", "#c9c8d3", "#eeedf5"] },
+      "sobre-carbon": { "role": "neutral", "displayName": "Sobre carbón", "canonical": "oklch(92.0% 0.027 290)", "tonalRamp": ["#0b0a0f", "#25242c", "#42404c", "#615f6f", "#828090", "#a5a3b1", "#c9c8d2", "#eeedf5"] },
+      "sobre-carbon-tenue": { "role": "neutral", "displayName": "Sobre carbón tenue", "canonical": "oklch(77.2% 0.071 289)", "tonalRamp": ["#0b0916", "#242237", "#413d5c", "#605b84", "#817ca7", "#a3a0c4", "#c8c5e2", "#edecff"] },
+      "rojo": { "role": "secondary", "displayName": "Rojo de numeración", "canonical": "oklch(53.0% 0.207 22)", "tonalRamp": ["#230000", "#4f0007", "#800118", "#b4142a", "#dd444b", "#f67a78", "#ffaba7", "#ffdbd7"] },
+      "rojo-hondo": { "role": "secondary", "displayName": "Rojo hondo", "canonical": "oklch(45.2% 0.176 22)", "tonalRamp": ["#200001", "#4a060d", "#781920", "#a92d35", "#d15355", "#eb8280", "#ffb0ac", "#ffdeda"] },
+      "rojo-tinte": { "role": "secondary", "displayName": "Tinte rojo", "canonical": "oklch(95.4% 0.019 5)", "tonalRamp": ["#0e0a0b", "#2a2324", "#493f41", "#6a5d60", "#8c7e81", "#ada2a4", "#d0c6c8", "#f3edee"] },
+      "fondo": { "role": "neutral", "displayName": "Fondo de escritorio", "canonical": "oklch(96.5% 0.005 286)", "tonalRamp": ["#0b0b0c", "#252526", "#424244", "#616164", "#828285", "#a5a5a7", "#c9c9cb", "#eeeef0"] },
+      "papel": { "role": "neutral", "displayName": "Papel", "canonical": "oklch(100% 0 0)", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "tinta": { "role": "neutral", "displayName": "Tinta", "canonical": "oklch(20.7% 0.010 285)", "tonalRamp": ["#0b0b0d", "#252528", "#414146", "#606166", "#828288", "#a4a4a9", "#c9c9cd", "#eeeef1"] },
+      "tinta-2": { "role": "neutral", "displayName": "Tinta 2", "canonical": "oklch(39.2% 0.040 290)", "tonalRamp": ["#0b0a11", "#25232f", "#413f51", "#615e75", "#827f97", "#a4a2b7", "#c8c7d7", "#eeedf8"] },
+      "tinta-3": { "role": "neutral", "displayName": "Tinta 3", "canonical": "oklch(48.7% 0.038 290)", "tonalRamp": ["#0b0a11", "#25232f", "#424050", "#615e74", "#827f96", "#a4a2b6", "#c9c7d6", "#eeedf8"] },
+      "linea": { "role": "neutral", "displayName": "Línea", "canonical": "oklch(89.7% 0.019 292)", "tonalRamp": ["#0b0b0e", "#25242a", "#424149", "#61606b", "#82818c", "#a5a4ad", "#c9c8d0", "#eeeef3"] },
+      "linea-fuerte": { "role": "neutral", "displayName": "Línea fuerte", "canonical": "oklch(78.5% 0.037 292)", "tonalRamp": ["#0b0a11", "#25232e", "#42404f", "#615e73", "#827f95", "#a5a2b5", "#c9c7d6", "#eeedf7"] }
+    },
+    "typographyMeta": {
+      "cifra-grande": { "displayName": "Cifra grande", "purpose": "Crédito disponible del cliente; 36px en celular." },
+      "headline": { "displayName": "Headline", "purpose": "Título de cada pantalla; 26px en celular." },
+      "title": { "displayName": "Title", "purpose": "Secciones (h2) dentro de una pantalla." },
+      "boleta-titulo": { "displayName": "Título de boleta", "purpose": "Nombre del cliente o concepto de la boleta." },
+      "cifra-total": { "displayName": "Cifra total", "purpose": "Total de la boleta." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido; nunca menos de 16px en celular." },
+      "cifra": { "displayName": "Cifra", "purpose": "Montos en tablas y en el desglose, tabulares y alineados a la derecha." },
+      "serie": { "displayName": "Serie", "purpose": "Número de serie N.º 001-000123 en rojo; 14px en celular." },
+      "label": { "displayName": "Label", "purpose": "Encabezados de tabla en mayúsculas." }
+    },
+    "shadows": [
+      { "name": "sombra-papel", "value": "0 1px 0 var(--linea), 0 12px 26px -18px rgb(34 30 82 / 0.45)", "purpose": "Solo la boleta: papel suelto sobre el escritorio." },
+      { "name": "sombra-globo", "value": "0 14px 30px -12px rgb(34 30 82 / 0.55)", "purpose": "Globo de la ayuda en línea." },
+      { "name": "sombra-barra-inferior", "value": "0 -10px 24px -14px rgb(34 30 82 / 0.6)", "purpose": "Barra de menú fija del celular." },
+      { "name": "halo-foco-campo", "value": "0 0 0 3px var(--carbon-tinte-2)", "purpose": "Foco de campos, junto con borde carbón." }
+    ],
+    "motion": [
+      { "name": "curva", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Curva única del sistema (salida rápida) para todo cambio de estado y entrada." },
+      { "name": "estado", "value": "160ms", "purpose": "Hover y foco de botones, campos e ítems de menú." },
+      { "name": "presion", "value": "120ms translateY(1px)", "purpose": "Botones al presionarse." },
+      { "name": "estampar", "value": "260ms, scale 1.35 → 1, opacity 0 → 0.88, rotate -11deg", "purpose": "El sello cae sobre la boleta." },
+      { "name": "emitir", "value": "320ms, translateY(-14px) + clip-path inset de arriba abajo", "purpose": "La boleta recién emitida sale del talonario." },
+      { "name": "barra-uso", "value": "400ms width", "purpose": "Barra de uso del crédito." },
+      { "name": "brillo", "value": "1.2s linear infinite", "purpose": "Esqueleto de carga." },
+      { "name": "reducido", "value": "prefers-reduced-motion: duraciones 0.01ms", "purpose": "Todo movimiento se vuelve instantáneo." }
+    ],
+    "breakpoints": [
+      { "name": "tableta", "value": "1100px" },
+      { "name": "celular", "value": "860px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal de la vista, en rojo de numeración; una por pantalla.",
+      "html": "<button class=\"ds-btn-primario\">Apuntar compra</button>",
+      "css": ".ds-btn-primario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: var(--radio, 10px); font-family: 'Archivo', system-ui, sans-serif; font-size: 16px; font-weight: 700; background: var(--rojo, #c8102e); border: 1px solid var(--rojo, #c8102e); color: #fff; cursor: pointer; transition: background 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), transform 120ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primario:hover { background: var(--rojo-hondo, #a10c24); border-color: var(--rojo-hondo, #a10c24); } .ds-btn-primario:active { transform: translateY(1px); } .ds-btn-primario:focus-visible { outline: 3px solid var(--carbon-medio, #4a4590); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acciones secundarias: papel con borde y texto carbón.",
+      "html": "<button class=\"ds-btn-secundario\">Ver detalle</button>",
+      "css": ".ds-btn-secundario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: var(--radio, 10px); font-family: 'Archivo', system-ui, sans-serif; font-size: 16px; font-weight: 700; background: var(--papel, #fff); border: 1.5px solid var(--carbon, #2f2a6b); color: var(--carbon, #2f2a6b); cursor: pointer; transition: background 160ms cubic-bezier(0.16,1,0.3,1), transform 120ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-secundario:hover { background: var(--carbon-tinte, #ecebf7); color: var(--carbon-hondo, #221e52); } .ds-btn-secundario:active { transform: translateY(1px); } .ds-btn-secundario:focus-visible { outline: 3px solid var(--carbon-medio, #4a4590); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo con ayuda",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Etiqueta visible, ícono de ayuda en línea y control de 46px; foco con borde carbón y halo.",
+      "html": "<label class=\"ds-campo\"><span class=\"ds-campo-titulo\">Límite de crédito <span class=\"ds-ayuda\" tabindex=\"0\" aria-label=\"Monto máximo que el cliente puede deber.\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg></span></span><input type=\"number\" placeholder=\"0.00\"></label>",
+      "css": ".ds-campo { display: flex; flex-direction: column; gap: 8px; max-width: 320px; font-family: 'Archivo', system-ui, sans-serif; } .ds-campo-titulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; color: var(--tinta, #17171c); } .ds-ayuda { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--carbon-medio, #4a4590); cursor: help; } .ds-ayuda:hover, .ds-ayuda:focus-visible { background: var(--carbon-tinte, #ecebf7); color: var(--carbon, #2f2a6b); outline: none; } .ds-campo input { height: 46px; padding: 0 14px; border: 1.5px solid var(--linea-fuerte, #b9b5cf); border-radius: var(--radio, 10px); background: var(--papel, #fff); color: var(--tinta, #17171c); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15.5px; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 160ms cubic-bezier(0.16,1,0.3,1); } .ds-campo input:hover { border-color: var(--tinta-3, #5f5c74); } .ds-campo input:focus { outline: none; border-color: var(--carbon, #2f2a6b); box-shadow: 0 0 0 3px var(--carbon-tinte-2, #e0def2); }"
+    },
+    {
+      "name": "Navegación lateral",
+      "kind": "nav",
+      "refersTo": "nav-sidebar",
+      "description": "Barra de papel carbón; el ítem activo se abre hacia el contenido con el color del fondo y el ícono rojo.",
+      "html": "<nav class=\"ds-sidebar\"><div class=\"ds-marca\"><strong>Apunta</strong><small>Bodega Doña Rosa</small></div><a class=\"ds-menu-item ds-activo\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>Inicio</a><a class=\"ds-menu-item\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg>Clientes</a></nav>",
+      "css": ".ds-sidebar { width: 252px; padding: 26px 14px 20px 0; background: var(--carbon, #2f2a6b); color: var(--sobre-carbon, #e4e2f6); display: flex; flex-direction: column; gap: 2px; font-family: 'Archivo', system-ui, sans-serif; } .ds-marca { padding: 0 24px 28px; } .ds-marca strong { display: block; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1; } .ds-marca small { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--sobre-carbon-tenue, #b3aee0); } .ds-menu-item { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 22px; border-radius: 0 10px 10px 0; color: var(--sobre-carbon, #e4e2f6); text-decoration: none; font-size: 16px; font-weight: 500; transition: background 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-menu-item svg { color: var(--sobre-carbon-tenue, #b3aee0); } .ds-menu-item:hover { background: rgb(255 255 255 / 0.08); color: #fff; } .ds-menu-item:focus-visible { outline: 3px solid var(--carbon-medio, #4a4590); outline-offset: 2px; } .ds-menu-item.ds-activo { background: var(--fondo, #f3f3f7); color: var(--carbon, #2f2a6b); font-weight: 700; } .ds-menu-item.ds-activo svg { color: var(--rojo, #c8102e); }"
+    },
+    {
+      "name": "Insignias de estado",
+      "kind": "chip",
+      "refersTo": "insignia-vencido",
+      "description": "Estado como sello pequeño: vencido en rojo, pagado en carbón, pendiente en carbón medio.",
+      "html": "<span class=\"ds-insignia ds-vencido\">Vencido</span> <span class=\"ds-insignia ds-pagado\">Pagado</span> <span class=\"ds-insignia ds-pendiente\">Pendiente</span>",
+      "css": ".ds-insignia { display: inline-block; padding: 3px 10px; border-radius: 6px; font-family: 'Archivo', system-ui, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border: 1.5px solid currentColor; } .ds-vencido { color: var(--rojo, #c8102e); background: var(--rojo-tinte, #fcebee); } .ds-pagado { color: var(--carbon, #2f2a6b); background: var(--carbon-tinte, #ecebf7); } .ds-pendiente { color: var(--carbon-medio, #4a4590); background: var(--papel, #fff); }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Contenedor plano de papel con borde de línea; sin sombra.",
+      "html": "<section class=\"ds-panel\"><h3>Datos de la cuenta</h3><p>Corte el día 26 a las 23:59. Pago hasta el día 5.</p></section>",
+      "css": ".ds-panel { background: var(--papel, #fff); border: 1px solid var(--linea, #dddbe9); border-radius: var(--radio, 10px); padding: 28px; font-family: 'Archivo', system-ui, sans-serif; color: var(--tinta, #17171c); } .ds-panel h3 { margin: 0 0 14px; font-size: 16px; font-weight: 700; } .ds-panel p { margin: 0; font-size: 15px; color: var(--tinta-2, #45425a); }"
+    },
+    {
+      "name": "Boleta",
+      "kind": "custom",
+      "refersTo": "boleta",
+      "description": "Componente firma: hoja del talonario con serie roja, desglose, sello girado, total monoespaciado y borde perforado.",
+      "html": "<div class=\"ds-escritorio\"><article class=\"ds-boleta\"><div class=\"ds-serie\"><span>N.º 001-000123</span><span>Corte 26/10</span></div><div class=\"ds-boleta-titulo\">Rosa Quispe</div><div class=\"ds-boleta-sub\">Listado de pago</div><hr class=\"ds-sep\"><div class=\"ds-lineas\"><div class=\"ds-linea\"><span>Capital</span><span>S/ 120.00</span></div><div class=\"ds-linea\"><span>Interés</span><span>S/ 3.42</span></div><div class=\"ds-linea ds-mora\"><span>Mora</span><span>S/ 1.10</span></div><span class=\"ds-sello\">VENCIDO</span></div><hr class=\"ds-sep\"><div class=\"ds-total\"><span>Total</span><strong>S/ 124.52</strong></div><div class=\"ds-boleta-acciones\"><button class=\"ds-cobrar\">Cobrar</button></div></article></div>",
+      "css": ".ds-escritorio { background: var(--fondo, #f3f3f7); padding: 24px; } .ds-boleta { position: relative; max-width: 320px; background: var(--papel, #fff); color: var(--tinta, #17171c); border-radius: 6px 6px 0 0; padding: 20px 22px 26px; margin-bottom: 8px; box-shadow: 0 1px 0 var(--linea, #dddbe9), 0 12px 26px -18px rgb(34 30 82 / 0.45); font-family: 'Archivo', system-ui, sans-serif; } .ds-boleta::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 14px; background: radial-gradient(circle at 7px 0, var(--fondo, #f3f3f7) 6px, transparent 6.5px) 0 0 / 14px 14px repeat-x; } .ds-serie { display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--rojo, #c8102e); } .ds-serie span:last-child { color: var(--tinta-3, #5f5c74); font-weight: 500; } .ds-boleta-titulo { margin-top: 12px; font-size: 20px; font-weight: 700; line-height: 1.2; } .ds-boleta-sub { margin-top: 3px; font-size: 14px; color: var(--tinta-3, #5f5c74); } .ds-sep { border: none; border-top: 1.5px dashed var(--linea-fuerte, #b9b5cf); margin: 14px 0 8px; } .ds-lineas { position: relative; } .ds-linea { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-size: 15px; color: var(--tinta-2, #45425a); } .ds-linea > span:last-child { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14.5px; color: var(--tinta, #17171c); font-variant-numeric: tabular-nums; } .ds-linea.ds-mora, .ds-linea.ds-mora > span:last-child { color: var(--rojo, #c8102e); font-weight: 600; } .ds-sello { position: absolute; top: 50%; left: 50%; translate: -50% -50%; mix-blend-mode: multiply; background: rgb(255 255 255 / 0.55); padding: 4px 12px; border: 3px solid currentColor; border-radius: 8px; font-size: 15px; font-weight: 800; letter-spacing: 0.14em; color: var(--rojo, #c8102e); transform: rotate(-11deg); opacity: 0.88; pointer-events: none; animation: ds-estampar 260ms cubic-bezier(0.16,1,0.3,1) both; } @keyframes ds-estampar { from { transform: rotate(-11deg) scale(1.35); opacity: 0; } } .ds-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 4px; } .ds-total span { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; } .ds-total strong { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; } .ds-boleta-acciones { display: flex; gap: 10px; margin-top: 18px; } .ds-cobrar { flex: 1; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--rojo, #c8102e); background: var(--rojo, #c8102e); color: #fff; font: 700 14px 'Archivo', system-ui, sans-serif; cursor: pointer; transition: background 160ms cubic-bezier(0.16,1,0.3,1); } .ds-cobrar:hover { background: var(--rojo-hondo, #a10c24); border-color: var(--rojo-hondo, #a10c24); } .ds-cobrar:focus-visible { outline: 3px solid var(--carbon-medio, #4a4590); outline-offset: 2px; }"
+    },
+    {
+      "name": "Franja resumen",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Lo por cobrar en una sola franja segmentada; la primera celda en carbón, la de alerta con cifra roja.",
+      "html": "<div class=\"ds-resumen\"><div class=\"ds-principal\"><span>Por cobrar</span><strong>S/ 1,842.30</strong></div><div><span>Listados pendientes</span><strong>12</strong></div><div class=\"ds-alerta\"><span>Vencidos</span><strong>3</strong></div></div>",
+      "css": ".ds-resumen { display: flex; flex-wrap: wrap; background: var(--papel, #fff); border: 1px solid var(--linea, #dddbe9); border-radius: 10px; font-family: 'Archivo', system-ui, sans-serif; } .ds-resumen > div { padding: 16px 24px; display: flex; flex-direction: column; gap: 2px; } .ds-resumen > div + div { border-left: 1px solid var(--linea, #dddbe9); } .ds-resumen span { font-size: 14px; color: var(--tinta-3, #5f5c74); } .ds-resumen strong { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--tinta, #17171c); } .ds-resumen .ds-principal { background: var(--carbon, #2f2a6b); border-radius: 10px 0 0 10px; } .ds-resumen .ds-principal span { color: var(--sobre-carbon-tenue, #b3aee0); } .ds-resumen .ds-principal strong { color: #fff; font-size: 28px; } .ds-resumen .ds-alerta strong { color: var(--rojo, #c8102e); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El talonario de boletas",
+    "overview": "Apunta trata cada cálculo del fiado como una hoja arrancada del talonario de la tienda: numerada en rojo, desglosada línea por línea y cerrada con el total en una cifra monoespaciada grande. La barra de navegación es papel carbón violeta; el resto del mundo es un fondo gris lila muy claro sobre el que se apoyan hojas de papel blanco. El comerciante cree en el número porque lo ve como en su talonario: concepto a la izquierda, monto a la derecha, separador punteado, total.\n\nLa densidad es baja y deliberada: una tarea por pantalla, áreas táctiles de 46 px como mínimo, cuerpo de 16 px y montos grandes donde importan (deuda, disponible, total a pagar). El sistema es plano en general; la única pieza con sombra es la boleta, que se lee como papel suelto encima del escritorio. El estado no se pinta como un semáforo: se estampa como un sello de goma girado sobre el desglose.\n\nEl sistema rechaza el panel SaaS gris con tarjetas de indicadores iguales: el resumen de lo por cobrar es una sola franja segmentada, no una fila de tarjetas idénticas, y las cuentas se muestran como boletas, no como \"cards\" genéricas.",
+    "keyCharacteristics": [
+      "Navegación en papel carbón violeta; contenido en papel blanco sobre fondo lila muy claro.",
+      "Un solo acento, el rojo de numeración: acción principal, serie de la boleta y estado vencido.",
+      "Dos voces tipográficas: Archivo para todo el texto, JetBrains Mono solo para cifras, series y fechas.",
+      "La boleta es la firma: serie roja, separadores punteados, borde perforado abajo, total monoespaciado grande, sello girado.",
+      "Plano por defecto; solo la boleta proyecta sombra.",
+      "Ayuda en línea en cada campo, siempre a la vista como ícono junto a la etiqueta."
+    ],
+    "rules": [
+      { "name": "La regla del rojo de numeración", "body": "El rojo solo significa dos cosas: \"esta es la acción principal\" o \"esto está vencido / en mora\" (más la serie de la boleta, que es su origen). Nunca se usa como decoración, para titulares ni para un segundo botón en la misma vista.", "section": "colors" },
+      { "name": "La regla del carbón estructural", "body": "Todo lo que es marco (navegación, bloque destacado, encabezados de tabla) es carbón o su tinte. No se introduce un tercer color de marca.", "section": "colors" },
+      { "name": "La regla de las dos voces", "body": "Archivo para las palabras, JetBrains Mono para los números. Todo monto, tasa, serie o fecha de sistema va en monoespaciada con cifras tabulares; nunca se escribe un párrafo en mono.", "section": "typography" },
+      { "name": "La regla de los 16 px", "body": "En el celular ningún texto de lectura baja de 16 px; solo la serie y la fecha (14 px) quedan por debajo, y son cifras, no prosa.", "section": "typography" },
+      { "name": "La regla de la hoja suelta", "body": "Solo la boleta tiene sombra en reposo. Un panel, una tabla o una franja nunca la llevan; si algo necesita separarse, usa el borde de línea.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do presentar todo cálculo que el comerciante va a confirmar o cobrar como una boleta: serie roja, desglose, separadores punteados, total monoespaciado grande.",
+      "Do escribir todo monto, tasa, serie y fecha de sistema en JetBrains Mono con cifras tabulares, alineado a la derecha en tablas y desgloses.",
+      "Do mantener un solo botón primario rojo por vista y reservar el rojo para acción principal, serie, mora y vencido.",
+      "Do expresar el estado como insignia sellada o sello girado (VENCIDO rojo, PAGADO carbón, PENDIENTE carbón medio punteado), con texto visible.",
+      "Do acompañar cada campo de su etiqueta visible y su ícono de ayuda en línea.",
+      "Do mantener controles de al menos 46 px de alto (38 px el botón chico) y cuerpo de 16 px en el celular.",
+      "Do usar la curva de salida rápida `cubic-bezier(0.16, 1, 0.3, 1)` a 160 ms para cambios de estado y respetar el movimiento reducido.",
+      "Do recortar el borde perforado de la boleta con el color real de la superficie sobre la que se apoya."
+    ],
+    "donts": [
+      "Don't armar el panel SaaS gris con una fila de tarjetas de indicadores iguales; lo por cobrar va en una franja resumen segmentada y en la grilla de boletas.",
+      "Don't usar el rojo para decorar, para titulares o para un segundo botón; tampoco introducir un tercer color de marca.",
+      "Don't poner sombra en paneles, tablas o franjas; la sombra es de la boleta (y de lo que flota: barra inferior y globo de ayuda).",
+      "Don't escribir prosa en monoespaciada ni montos en Archivo.",
+      "Don't dejar íconos solos sin texto en la navegación ni en las acciones principales.",
+      "Don't agregar antetítulos o \"kickers\" sobre los títulos de pantalla; la única línea pequeña es la fecha del día, que va debajo del título."
+    ]
+  }
+}

@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
+import { CircleHelp } from 'lucide-react';
 
-/** Ícono "?" con la indicación de uso del campo (ayuda en línea que exige el enunciado). */
+/** Ícono de ayuda con la indicación de uso del campo (ayuda en línea que exige el enunciado). */
 export function Ayuda({ texto }: { texto: string }) {
   return (
     <span className="ayuda" tabIndex={0} role="note" aria-label={texto} data-ayuda={texto}>
-      ?
+      <CircleHelp size={18} strokeWidth={2} aria-hidden="true" />
     </span>
   );
 }
@@ -38,14 +39,36 @@ export function Mensaje({ tipo, children }: { tipo: 'error' | 'ok' | 'info'; chi
   );
 }
 
+/** Esqueleto de carga: líneas que ocupan el lugar del contenido. */
 export function Cargando() {
-  return <p className="cargando">Cargando…</p>;
+  return (
+    <div className="cargando" aria-busy="true" aria-label="Cargando">
+      <span />
+      <span />
+      <span />
+    </div>
+  );
 }
 
+const textos: Record<string, string> = {
+  ACTIVO: 'Activo',
+  INACTIVO: 'Inactivo',
+  PENDIENTE: 'Pendiente',
+  PAGADO: 'Pagado',
+  PAGADA: 'Pagada',
+  VENCIDO: 'Vencido',
+};
+
+/** Estado como sello pequeño: pagado en carbón, vencido en rojo. */
 export function Insignia({ estado }: { estado: string }) {
-  const clase = ['ACTIVO', 'PAGADO', 'PAGADA'].includes(estado) ? 'ok' : estado === 'PENDIENTE' ? 'pendiente' : 'inactivo';
-  const texto: Record<string, string> = { ACTIVO: 'Activo', INACTIVO: 'Inactivo', PENDIENTE: 'Pendiente', PAGADO: 'Pagado', PAGADA: 'Pagada' };
-  return <span className={`insignia insignia-${clase}`}>{texto[estado] ?? estado}</span>;
+  const clase = ['ACTIVO', 'PAGADO', 'PAGADA'].includes(estado)
+    ? 'ok'
+    : estado === 'VENCIDO'
+      ? 'vencido'
+      : estado === 'PENDIENTE'
+        ? 'pendiente'
+        : 'inactivo';
+  return <span className={`insignia insignia-${clase}`}>{textos[estado] ?? estado}</span>;
 }
 
 export function Dato({ etiqueta, valor, destacado }: { etiqueta: string; valor: ReactNode; destacado?: boolean }) {

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Plus } from 'lucide-react';
 import { api } from '../api';
 import { Campo, Cargando, Insignia, Mensaje } from '../componentes/Campo';
 import type { Tienda } from '../tipos';
@@ -66,7 +67,7 @@ export function Tiendas() {
       <div className="titulo-pagina">
         <h1>Tiendas</h1>
         <button className="btn-primario" onClick={nueva}>
-          + Nueva tienda
+          <Plus size={18} aria-hidden="true" /> Registrar tienda
         </button>
       </div>
       <Mensaje tipo="ok">{msg.ok}</Mensaje>

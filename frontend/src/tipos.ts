@@ -142,6 +142,7 @@ export interface ResumenListado {
   totalInteres: string;
   total: string;
   estado: 'PENDIENTE' | 'PAGADO';
+  aPagar?: { fecha: string; diasMora: number; interesMora: string; total: string } | null;
 }
 
 export interface Pago {
@@ -155,7 +156,7 @@ export interface Pago {
   montoPagado: string;
 }
 
-export interface DetalleListado extends Omit<ResumenListado, 'cliente'> {
+export interface DetalleListado extends Omit<ResumenListado, 'cliente' | 'aPagar'> {
   cliente: { id: number; nombres: string; apellidos: string; nroDocumento: string; moneda: Moneda };
   items: { id: number; concepto: string; fecha: string; capital: string; interes: string; compraId: number | null; cuotaId: number | null }[];
   pago: Pago | null;

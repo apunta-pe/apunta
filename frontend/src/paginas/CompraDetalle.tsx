@@ -1,8 +1,9 @@
+import { ArrowLeft } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { Cargando, Insignia, Mensaje } from '../componentes/Campo';
 import { ResumenCompra } from '../componentes/Credito';
-import { dinero } from '../formato';
+import { dinero, serie } from '../formato';
 import { useSesion } from '../sesion';
 import type { Compra } from '../tipos';
 import { useCarga } from '../useCarga';
@@ -24,12 +25,12 @@ export function CompraDetalle({ origen = '' }: { origen?: string }) {
           Compra del {c.fechaHora.slice(8, 10)}/{c.fechaHora.slice(5, 7)}/{c.fechaHora.slice(0, 4)} <Insignia estado={c.estado} />
         </h1>
         <Link className="btn-secundario" to={origen ? '/' : `/clientes/${c.clienteId}`}>
-          {origen ? 'Volver a mi cuenta' : 'Ver cuenta del cliente'}
+          <ArrowLeft size={18} aria-hidden="true" /> {origen ? 'Mi cuenta' : 'Cuenta del cliente'}
         </Link>
       </div>
       <Mensaje tipo="ok">{estado?.mensaje}</Mensaje>
       <section className="panel-formulario">
-        <ResumenCompra c={c} moneda={moneda} />
+        <ResumenCompra c={c} moneda={moneda} numero={serie(c.id, 2)} />
       </section>
       <section className="panel-formulario">
         <h3>Productos</h3>

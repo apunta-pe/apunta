@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { Campo, Cargando, Insignia, Mensaje } from '../componentes/Campo';
@@ -127,7 +128,7 @@ export function Clientes() {
       <div className="titulo-pagina">
         <h1>Clientes</h1>
         <button className="btn-primario" onClick={() => abrir()}>
-          + Nuevo cliente
+          <Plus size={18} aria-hidden="true" /> Nuevo cliente
         </button>
       </div>
       <Mensaje tipo="ok">{msg.ok}</Mensaje>
@@ -298,7 +299,7 @@ export function Clientes() {
                     </td>
                     <td className="acciones">
                       <Link className="accion-link" to={`/clientes/${c.id}`}>
-                        Ver cuenta
+                        Cuenta
                       </Link>
                       <button className="accion-link" onClick={() => abrir(c)}>
                         Editar

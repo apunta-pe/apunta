@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { Cargando, Mensaje } from '../componentes/Campo';
@@ -30,7 +31,7 @@ export function ClienteDetalle() {
           <small className="secundario"> DNI {cuenta.cliente.nroDocumento}</small>
         </h1>
         <Link className="btn-primario" to={`/compras/nueva?clienteId=${id}`}>
-          + Nueva compra
+          <Plus size={18} aria-hidden="true" /> Apuntar compra
         </Link>
       </div>
       <section className="panel-formulario">

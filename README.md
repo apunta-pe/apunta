@@ -10,7 +10,7 @@ Trabajo final del curso **SI642 Finanzas e Ingeniería Económica**, UPC, ciclo 
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | React + Vite + TypeScript, React Router, CSS propio |
+| Frontend | React + Vite + TypeScript, React Router, CSS propio (diseño "Talonario de boletas", ver `DESIGN.md`), íconos Lucide, fuentes Archivo y JetBrains Mono servidas por la app |
 | Backend | Node.js 20 + Express + TypeScript, Zod, JWT + bcrypt |
 | Lógica financiera | Módulo propio `backend/src/finanzas/` con `decimal.js` y `date-fns` |
 | Base de datos | PostgreSQL con Drizzle ORM: PGlite (PostgreSQL embebido) en local y en pruebas, Neon en producción |
@@ -69,6 +69,7 @@ Si cambias `src/db/esquema.ts`, genera la migración con `npm run db:generar` y 
 
 ## Documentación
 
+- [Producto](PRODUCT.md) y [sistema de diseño](DESIGN.md)
 - [Reglas de negocio](docs/reglas-de-negocio.md)
 - [Decisiones de diseño](docs/decisiones.md)
 - [Plan de trabajo](docs/plan-de-trabajo.md)

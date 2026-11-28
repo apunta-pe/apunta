@@ -346,24 +346,33 @@ export async function generarListados(db: BaseDeDatos, cliente: Cliente, ahora: 
   return generados;
 }
 
-export async function listarListados(db: BaseDeDatos, clienteIds: number[]) {
+/**
+ * Listados de los clientes indicados. A los pendientes se les agrega `aPagar`: los días de mora,
+ * la mora y el total si se pagaran en `fecha` (RN-13), para mostrarlos sin abrir cada listado.
+ */
+export async function listarListados(db: BaseDeDatos, clienteIds: number[], fecha: Fecha) {
   if (!clienteIds.length) return [];
-  return db
-    .select({
-      id: listadosPago.id,
-      clienteId: listadosPago.clienteId,
-      cliente: sql<string>`${clientes.nombres} || ' ' || ${clientes.apellidos}`,
-      fechaCorte: listadosPago.fechaCorte,
-      fechaPago: listadosPago.fechaPago,
-      totalCapital: listadosPago.totalCapital,
-      totalInteres: listadosPago.totalInteres,
-      total: listadosPago.total,
-      estado: listadosPago.estado,
-    })
+  const filas = await db
+    .select({ listado: listadosPago, cliente: clientes })
     .from(listadosPago)
     .innerJoin(clientes, eq(listadosPago.clienteId, clientes.id))
     .where(inArray(listadosPago.clienteId, clienteIds))
     .orderBy(desc(listadosPago.fechaPago), asc(clientes.apellidos));
+  return filas.map(({ listado: l, cliente: c }) => {
+    const mora = l.estado === 'PENDIENTE' ? calcularMora(c, l, fecha) : null;
+    return {
+      id: l.id,
+      clienteId: l.clienteId,
+      cliente: `${c.nombres} ${c.apellidos}`,
+      fechaCorte: l.fechaCorte,
+      fechaPago: l.fechaPago,
+      totalCapital: l.totalCapital,
+      totalInteres: l.totalInteres,
+      total: l.total,
+      estado: l.estado,
+      aPagar: mora ? { fecha, diasMora: mora.diasMora, interesMora: fmt(mora.interesMora), total: fmt(dec(l.total).plus(mora.interesMora)) } : null,
+    };
+  });
 }
 
 /** Mora de un listado si se pagara en `fecha` (RN-13). */
