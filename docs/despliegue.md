@@ -19,11 +19,19 @@ Tres servicios gratuitos. El despliegue se hace con el equipo; esta guía es el 
 1. En Render: **New → Blueprint** y elegir el repo `apunta-pe/apunta`. Render lee `render.yaml`.
 2. Completar las variables que pide:
    - `DATABASE_URL`: la cadena de Neon.
-   - `FRONTEND_URL`: la URL de Vercel (se completa después del paso 3; mientras, se puede dejar `*`).
-   - `ADMIN_USERNAME` y `ADMIN_PASSWORD`: el administrador del sistema que se crea en el primer arranque. Usar una clave nueva y segura, que no esté en el repositorio.
+   - `FRONTEND_URL`: la URL de Vercel (se completa después del paso 3; mientras, dejar `http://localhost:5173`).
+   - `ADMIN_USERNAME` y `ADMIN_PASSWORD`: el administrador del sistema que se crea en el primer arranque. Usar una clave nueva y segura (mínimo 8 caracteres), que no esté en el repositorio; con una clave de ejemplo el servicio no arranca.
    - `JWT_SECRET` lo genera Render.
 3. Esperar el despliegue y comprobar `https://<servicio>.onrender.com/api/health` → `{"status":"ok"}`.
-4. (Opcional, para la demostración) Cargar los datos de los casos del informe desde la **Shell** de Render: `npm run sembrar:produccion`. Crea usuarios de demostración con claves conocidas; cambiarlas o no usarlas fuera de la exposición.
+4. (Opcional, para la demostración) Cargar los datos de los casos del informe. El plan gratuito de Render no incluye Shell, así que se hace desde la computadora, en PowerShell y dentro de `backend/`, apuntando a la base de Neon:
+
+   ```powershell
+   $env:DATABASE_URL = Read-Host "Cadena de Neon"
+   npm run db:sembrar
+   Remove-Item Env:DATABASE_URL
+   ```
+
+   Crea usuarios de demostración con claves que están en el repositorio: usarlos solo para la exposición.
 
 El plan gratuito de Render suspende el servicio tras 15 minutos sin uso; la primera petición después tarda unos 30 a 60 segundos. Abrir la aplicación unos minutos antes de exponer.
 

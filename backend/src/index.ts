@@ -1,5 +1,6 @@
 import { createServer } from 'node:net';
 import { crearApp } from './app.js';
+import { problemasDeProduccion } from './comun/entorno.js';
 import { cargarEntorno, conectar } from './db/conexion.js';
 import { asegurarAdministrador } from './modulos/auth/index.js';
 
@@ -7,6 +8,12 @@ cargarEntorno();
 
 if (!process.env.JWT_SECRET) {
   console.error('Falta JWT_SECRET. Copie backend/.env.example a backend/.env y complételo.');
+  process.exit(1);
+}
+
+const problemas = problemasDeProduccion(process.env);
+if (problemas.length) {
+  for (const problema of problemas) console.error(problema);
   process.exit(1);
 }
 
