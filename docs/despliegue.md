@@ -23,16 +23,13 @@ Tres servicios gratuitos. El despliegue se hace con el equipo; esta guía es el 
    - `ADMIN_USERNAME` y `ADMIN_PASSWORD`: el administrador del sistema que se crea en el primer arranque. Usar una clave nueva y segura (mínimo 8 caracteres), que no esté en el repositorio; con una clave de ejemplo el servicio no arranca.
    - `JWT_SECRET` lo genera Render.
 3. Esperar el despliegue y comprobar `https://<servicio>.onrender.com/api/health` → `{"status":"ok"}`.
-4. (Opcional, para la demostración) Cargar los datos de los casos del informe. El plan gratuito de Render no incluye Shell, así que se hace desde la computadora, en PowerShell y dentro de `backend/`, apuntando a la base de Neon:
+4. (Opcional, para la demostración) Cargar los datos de los casos del informe. El plan gratuito de Render no incluye Shell, así que se hace desde la computadora, en PowerShell y dentro de `backend/`, con este comando, que pregunta la cadena de Neon y la clave:
 
    ```powershell
-   $env:DATABASE_URL = Read-Host "Cadena de Neon"
-   $env:CLAVE_DEMO = Read-Host "Clave para los usuarios de demostración"
-   npm run db:sembrar
-   Remove-Item Env:DATABASE_URL, Env:CLAVE_DEMO
+   npm run db:sembrar:neon
    ```
 
-   Crea los usuarios `rosa`, `maria` y `juan` con la clave que indique en `CLAVE_DEMO` (mínimo 8 caracteres). En una base PostgreSQL es obligatoria, porque las claves de desarrollo están en el repositorio.
+   Crea los usuarios `rosa`, `maria` y `juan` con la clave que indique (mínimo 8 caracteres). En una base PostgreSQL es obligatoria, porque las claves de desarrollo están en el repositorio.
 
 El plan gratuito de Render suspende el servicio tras 15 minutos sin uso; la primera petición después tarda unos 30 a 60 segundos. Abrir la aplicación unos minutos antes de exponer.
 
