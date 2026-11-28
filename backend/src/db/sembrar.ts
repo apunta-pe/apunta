@@ -10,10 +10,20 @@ import { asegurarAdministrador } from '../modulos/auth/usuarios.db.js';
 import { hashearClave } from '../modulos/auth/auth.servicio.js';
 import type { UsuarioSesion } from '../modulos/auth/auth.tipos.js';
 import { generarListados, registrarCompra, registrarPago } from '../modulos/creditos/creditos.servicio.js';
+import { claveDemo } from './claves-demo.js';
 import { cargarEntorno, conectar } from './conexion.js';
 import { clientes, listadosPago, productos, tiendas, usuarios } from './esquema.js';
 
 cargarEntorno();
+
+// Se comprueba antes de abrir la base de datos, para no dejarla a medio sembrar.
+let claves: { rosa: string; maria: string; juan: string };
+try {
+  claves = { rosa: claveDemo('rosa12345'), maria: claveDemo('maria12345'), juan: claveDemo('juan12345') };
+} catch (e) {
+  console.error((e as Error).message);
+  process.exit(1);
+}
 
 let conexion;
 try {
@@ -38,7 +48,7 @@ const [tienda] = await db
   .returning();
 const [rosa] = await db
   .insert(usuarios)
-  .values({ username: 'rosa', passwordHash: await hashearClave('rosa12345'), rol: 'ADMIN_TIENDA', tiendaId: tienda.id })
+  .values({ username: 'rosa', passwordHash: await hashearClave(claves.rosa), rol: 'ADMIN_TIENDA', tiendaId: tienda.id })
   .returning();
 const sesion: UsuarioSesion = { id: rosa.id, username: 'rosa', rol: 'ADMIN_TIENDA', idTienda: tienda.id, idCliente: null };
 
@@ -89,8 +99,8 @@ const [juan] = await db
   })
   .returning();
 await db.insert(usuarios).values([
-  { username: 'maria', passwordHash: await hashearClave('maria12345'), rol: 'CLIENTE', tiendaId: tienda.id, clienteId: maria.id },
-  { username: 'juan', passwordHash: await hashearClave('juan12345'), rol: 'CLIENTE', tiendaId: tienda.id, clienteId: juan.id },
+  { username: 'maria', passwordHash: await hashearClave(claves.maria), rol: 'CLIENTE', tiendaId: tienda.id, clienteId: maria.id },
+  { username: 'juan', passwordHash: await hashearClave(claves.juan), rol: 'CLIENTE', tiendaId: tienda.id, clienteId: juan.id },
 ]);
 
 // Caso 1: refrigeradora de S/ 600 en 3 cuotas el 15/09/2026.
@@ -107,5 +117,5 @@ const [listado] = await db.select().from(listadosPago).where(eq(listadosPago.cli
 await registrarPago(db, sesion, tienda.id, { listadoId: listado.id, fechaPago: '2026-10-03', monto: '235.26' }, '2026-10-03T12:00');
 
 console.log('Datos de demostración creados:');
-console.log('  Tienda: rosa / rosa12345   Clientes: maria / maria12345, juan / juan12345');
+console.log(process.env.CLAVE_DEMO ? '  Usuarios rosa, maria y juan, con la clave de CLAVE_DEMO.' : '  Tienda: rosa / rosa12345   Clientes: maria / maria12345, juan / juan12345');
 await cerrar();
