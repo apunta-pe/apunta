@@ -27,11 +27,12 @@ Tres servicios gratuitos. El despliegue se hace con el equipo; esta guía es el 
 
    ```powershell
    $env:DATABASE_URL = Read-Host "Cadena de Neon"
+   $env:CLAVE_DEMO = Read-Host "Clave para los usuarios de demostración"
    npm run db:sembrar
-   Remove-Item Env:DATABASE_URL
+   Remove-Item Env:DATABASE_URL, Env:CLAVE_DEMO
    ```
 
-   Crea usuarios de demostración con claves que están en el repositorio: usarlos solo para la exposición.
+   Crea los usuarios `rosa`, `maria` y `juan` con la clave que indique en `CLAVE_DEMO` (mínimo 8 caracteres). En una base PostgreSQL es obligatoria, porque las claves de desarrollo están en el repositorio.
 
 El plan gratuito de Render suspende el servicio tras 15 minutos sin uso; la primera petición después tarda unos 30 a 60 segundos. Abrir la aplicación unos minutos antes de exponer.
 
