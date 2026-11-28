@@ -125,6 +125,12 @@ describe('Caso 2: compras a fin de mes con mora', () => {
     expect(res.body.error).toMatch(/ciclo/);
   });
 
+  it('la lista de listados trae la mora a la fecha de hoy', async () => {
+    ahora = '2026-10-03T09:00';
+    const [l] = (await api().get(`/api/listados?clienteId=${juan}`).set('Authorization', rosa)).body;
+    expect(l.aPagar).toEqual({ fecha: '2026-10-03', diasMora: 7, interesMora: '1.79', total: '235.26' });
+  });
+
   it('proyecta la mora al 03/10: 7 días, S/ 1.79, total S/ 235.26', async () => {
     const det = (await api().get(`/api/listados/${idListado}?fecha=2026-10-03`).set('Authorization', rosa)).body;
     expect(det.aPagar).toEqual({ fecha: '2026-10-03', diasMora: 7, interesMora: '1.79', total: '235.26' });

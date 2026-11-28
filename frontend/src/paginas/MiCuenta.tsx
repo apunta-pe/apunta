@@ -1,6 +1,6 @@
 import { api } from '../api';
 import { Cargando, Mensaje } from '../componentes/Campo';
-import { TablaCompras, TablaListados, TarjetasEstadoCuenta } from '../componentes/Credito';
+import { BoletasPorCobrar, TablaCompras, TablaListados, TarjetasEstadoCuenta } from '../componentes/Credito';
 import { dinero, fecha, hoyLima } from '../formato';
 import type { Compra, EstadoCuenta, ResumenListado } from '../tipos';
 import { useCarga } from '../useCarga';
@@ -58,7 +58,13 @@ export function MiCuenta() {
           </div>
         </>
       )}
-      <h2>Mis listados de pago</h2>
+      {pendientes.length > 0 && (
+        <>
+          <h2>Por pagar</h2>
+          <BoletasPorCobrar listados={pendientes} base="/mi-cuenta/listados" moneda={m} accion="Ver detalle" />
+        </>
+      )}
+      <h2>Todos mis listados</h2>
       <TablaListados listados={listados} base="/mi-cuenta/listados" moneda={m} />
       <h2>Mis compras</h2>
       <TablaCompras compras={compras} base="/mi-cuenta/compras" moneda={m} />

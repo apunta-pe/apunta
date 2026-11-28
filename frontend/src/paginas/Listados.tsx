@@ -16,7 +16,7 @@ export function Listados() {
   return (
     <>
       <div className="titulo-pagina">
-        <h1>Listados de pago</h1>
+        <h1>Por cobrar</h1>
       </div>
       <p className="nota">
         En cada fecha de corte el sistema genera, por cliente, el listado de lo que debe pagar en su fecha de pago: las compras a fin de mes con su interés y las cuotas

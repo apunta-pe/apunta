@@ -96,7 +96,7 @@ export function crearRutasCreditos(db: BaseDeDatos, reloj: Reloj): Router {
     const lista = await clientesDeLaTienda(db, tiendaDe(req), clienteDeConsulta(req));
     const ahora = reloj();
     for (const c of lista) await generarListados(db, c, ahora);
-    res.json(await listarListados(db, lista.map((c) => c.id)));
+    res.json(await listarListados(db, lista.map((c) => c.id), fechaDe(ahora)));
   });
 
   router.get('/listados/:id', ...tienda, async (req, res) => {
@@ -143,8 +143,9 @@ export function crearRutasMiCuenta(db: BaseDeDatos, reloj: Reloj): Router {
 
   router.get('/listados', async (req, res) => {
     const c = await miCliente(req);
-    await generarListados(db, c, reloj());
-    res.json(await listarListados(db, [c.id]));
+    const ahora = reloj();
+    await generarListados(db, c, ahora);
+    res.json(await listarListados(db, [c.id], fechaDe(ahora)));
   });
 
   router.get('/listados/:id', async (req, res) => {

@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
+import { Plus, X } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
+import { Boleta } from '../componentes/Boleta';
 import { Campo, Cargando, Mensaje } from '../componentes/Campo';
 import { ResumenCompra } from '../componentes/Credito';
 import { ahoraLima, dinero } from '../formato';
@@ -36,6 +38,13 @@ export function NuevaCompra() {
   const cliente = clientes.find((c) => String(c.id) === clienteId);
   const disponibles = productos.filter((p) => p.modalidadVenta === 'AMBAS' || p.modalidadVenta === modalidad);
   const total = lineas.reduce((s, l) => s + Number(porId.get(l.productoId)?.precioLista ?? 0) * Number(l.cantidad || 0), 0);
+  const lineasPrecuenta = lineas
+    .filter((l) => porId.get(l.productoId) && Number(l.cantidad) > 0)
+    .map((l) => {
+      const p = porId.get(l.productoId)!;
+      return { concepto: `${p.nombre} × ${Number(l.cantidad)} ${p.unidadMedida}`, monto: Number(p.precioLista) * Number(l.cantidad) };
+    });
+  const excede = !!cuenta.datos && total > Number(cuenta.datos.disponible);
 
   const invalidar = () => setSimulacion(null);
   const cambiarLinea = (i: number, cambio: Partial<Linea>) => {
@@ -66,7 +75,7 @@ export function NuevaCompra() {
     setError('');
     try {
       const compra = await api<Compra>('/compras', 'POST', cuerpo());
-      navegar(`/compras/${compra.id}`, { state: { mensaje: 'Compra registrada.' } });
+      navegar(`/compras/${compra.id}`, { state: { mensaje: 'Compra apuntada.' } });
     } catch (err) {
       setError((err as Error).message);
       setSimulacion(null);
@@ -78,152 +87,161 @@ export function NuevaCompra() {
   return (
     <>
       <div className="titulo-pagina">
-        <h1>Nueva compra a crédito</h1>
+        <h1>
+          Apuntar compra
+          <span className="fecha-hoy">Compra a crédito, a precio de lista</span>
+        </h1>
       </div>
 
-      <form className="panel-formulario" onSubmit={simular}>
-        <h3>Cliente y modalidad</h3>
-        <div className="form-grid">
-          <Campo etiqueta="Cliente" ayuda="Cliente que compra a crédito. Solo aparecen los clientes activos." ancho="doble">
-            <select
-              value={clienteId}
-              onChange={(e) => {
-                setClienteId(e.target.value);
-                invalidar();
-              }}
-              required
-            >
-              <option value="">Seleccione…</option>
-              {clientes.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.apellidos}, {c.nombres} — DNI {c.nroDocumento}
-                </option>
-              ))}
-            </select>
-          </Campo>
-          <Campo
-            etiqueta="Forma de pago"
-            ayuda="Fin de mes: un solo pago en la fecha de pago, con interés por los días transcurridos. En cuotas: método francés; desde la compra hasta la primera fecha de pago hay gracia total y el interés se capitaliza."
-          >
-            <select
-              value={modalidad}
-              onChange={(e) => {
-                setModalidad(e.target.value as Modalidad);
-                invalidar();
-              }}
-            >
-              <option value="FIN_MES">Fin de mes (un solo pago)</option>
-              <option value="CUOTAS">En cuotas mensuales</option>
-            </select>
-          </Campo>
-          {modalidad === 'CUOTAS' && (
-            <Campo etiqueta="Número de cuotas" ayuda={`Meses en que se pagará la compra. Máximo permitido para este cliente: ${cliente?.maxMeses ?? '—'}.`}>
-              <input
-                type="number"
-                min="1"
-                max={cliente?.maxMeses ?? 36}
-                value={nCuotas}
+      <form className="dos-columnas" onSubmit={simular}>
+        <div className="panel-formulario">
+          <h3>Cliente y forma de pago</h3>
+          <div className="form-grid">
+            <Campo etiqueta="Cliente" ayuda="Cliente que compra a crédito. Solo aparecen los clientes activos." ancho="completo">
+              <select
+                value={clienteId}
                 onChange={(e) => {
-                  setNCuotas(e.target.value);
+                  setClienteId(e.target.value);
                   invalidar();
                 }}
                 required
-              />
+              >
+                <option value="">Seleccione…</option>
+                {clientes.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.apellidos}, {c.nombres} — DNI {c.nroDocumento}
+                  </option>
+                ))}
+              </select>
             </Campo>
-          )}
-          <Campo etiqueta="Fecha de la compra" ayuda="Por defecto, ahora. Use otra fecha solo para registrar una compra anotada antes (no puede ser futura).">
-            <select
-              value={otraFecha ? 'OTRA' : 'AHORA'}
-              onChange={(e) => {
-                setOtraFecha(e.target.value === 'OTRA');
-                invalidar();
-              }}
+            <Campo
+              etiqueta="Forma de pago"
+              ayuda="Fin de mes: un solo pago en la fecha de pago, con interés por los días transcurridos. En cuotas: método francés; desde la compra hasta la primera fecha de pago hay gracia total y el interés se suma a la deuda."
+              ancho="doble"
             >
-              <option value="AHORA">Ahora</option>
-              <option value="OTRA">Otra fecha y hora</option>
-            </select>
-          </Campo>
-          {otraFecha && (
-            <Campo etiqueta="Fecha y hora" ayuda="Fecha y hora (Lima) en que se hizo la compra. Define el ciclo: si es posterior a la hora de corte, se paga el mes siguiente.">
-              <input
-                type="datetime-local"
-                value={fechaHora}
-                max={ahoraLima()}
+              <select
+                value={modalidad}
                 onChange={(e) => {
-                  setFechaHora(e.target.value);
+                  setModalidad(e.target.value as Modalidad);
                   invalidar();
                 }}
-                required
-              />
+              >
+                <option value="FIN_MES">Fin de mes (un solo pago)</option>
+                <option value="CUOTAS">En cuotas mensuales</option>
+              </select>
             </Campo>
-          )}
-        </div>
-
-        {cuenta.datos && (
-          <p className="nota">
-            Crédito disponible de {cuenta.datos.cliente.nombres}: <strong>{dinero(cuenta.datos.disponible, moneda)}</strong> de {dinero(cuenta.datos.limiteCredito, moneda)}.
-          </p>
-        )}
-
-        <h3>Productos</h3>
-        {lineas.map((l, i) => {
-          const p = porId.get(l.productoId);
-          return (
-            <div className="linea-compra" key={i}>
-              <Campo etiqueta={`Producto ${i + 1}`} ayuda="Producto o servicio. Solo aparecen los que se pueden vender con la forma de pago elegida." ancho="doble">
-                <select value={l.productoId} onChange={(e) => cambiarLinea(i, { productoId: e.target.value })} required={i === 0}>
-                  <option value="">Seleccione…</option>
-                  {disponibles.map((x) => (
-                    <option key={x.id} value={x.id}>
-                      {x.nombre} {x.marca && `(${x.marca})`} — {dinero(x.precioLista, moneda)} / {x.unidadMedida}
-                    </option>
-                  ))}
-                </select>
+            {modalidad === 'CUOTAS' && (
+              <Campo etiqueta="Número de cuotas" ayuda={`Meses en que se pagará la compra. Máximo permitido para este cliente: ${cliente?.maxMeses ?? '—'}.`} ancho="doble">
+                <input
+                  type="number"
+                  min="1"
+                  max={cliente?.maxMeses ?? 36}
+                  value={nCuotas}
+                  onChange={(e) => {
+                    setNCuotas(e.target.value);
+                    invalidar();
+                  }}
+                  required
+                />
               </Campo>
-              <Campo etiqueta="Cantidad" ayuda={`Cantidad en ${p?.unidadMedida ?? 'la unidad del producto'}. Admite hasta 2 decimales (ej.: 1.5 kg).`}>
-                <input type="number" min="0.01" step="0.01" value={l.cantidad} onChange={(e) => cambiarLinea(i, { cantidad: e.target.value })} required />
+            )}
+            <Campo etiqueta="Fecha de la compra" ayuda="Por defecto, ahora. Use otra fecha solo para registrar una compra anotada antes (no puede ser futura)." ancho="doble">
+              <select
+                value={otraFecha ? 'OTRA' : 'AHORA'}
+                onChange={(e) => {
+                  setOtraFecha(e.target.value === 'OTRA');
+                  invalidar();
+                }}
+              >
+                <option value="AHORA">Ahora</option>
+                <option value="OTRA">Otra fecha y hora</option>
+              </select>
+            </Campo>
+            {otraFecha && (
+              <Campo etiqueta="Fecha y hora" ayuda="Fecha y hora (Lima) en que se hizo la compra. Define el ciclo: si es posterior a la hora de corte, se paga el mes siguiente." ancho="doble">
+                <input
+                  type="datetime-local"
+                  value={fechaHora}
+                  max={ahoraLima()}
+                  onChange={(e) => {
+                    setFechaHora(e.target.value);
+                    invalidar();
+                  }}
+                  required
+                />
               </Campo>
-              <div className="subtotal">{dinero(Number(p?.precioLista ?? 0) * Number(l.cantidad || 0), moneda)}</div>
-              {lineas.length > 1 && (
+            )}
+          </div>
+
+          <h3>Productos</h3>
+          {lineas.map((l, i) => {
+            const p = porId.get(l.productoId);
+            return (
+              <div className="linea-compra" key={i}>
+                <Campo etiqueta={`Producto ${i + 1}`} ayuda="Producto o servicio. Solo aparecen los que se pueden vender con la forma de pago elegida." ancho="doble">
+                  <select value={l.productoId} onChange={(e) => cambiarLinea(i, { productoId: e.target.value })} required={i === 0}>
+                    <option value="">Seleccione…</option>
+                    {disponibles.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.nombre} {x.marca && `(${x.marca})`} — {dinero(x.precioLista, moneda)} / {x.unidadMedida}
+                      </option>
+                    ))}
+                  </select>
+                </Campo>
+                <Campo etiqueta="Cantidad" ayuda={`Cantidad en ${p?.unidadMedida ?? 'la unidad del producto'}. Admite hasta 2 decimales (ej.: 1.5 kg).`}>
+                  <input type="number" min="0.01" step="0.01" value={l.cantidad} onChange={(e) => cambiarLinea(i, { cantidad: e.target.value })} required />
+                </Campo>
                 <button
                   type="button"
-                  className="accion-link"
+                  className="btn-quitar"
+                  aria-label={`Quitar producto ${i + 1}`}
+                  title="Quitar"
+                  disabled={lineas.length === 1}
                   onClick={() => {
                     setLineas((ls) => ls.filter((_, k) => k !== i));
                     invalidar();
                   }}
                 >
-                  Quitar
+                  <X size={18} aria-hidden="true" />
                 </button>
-              )}
-            </div>
-          );
-        })}
-        <button type="button" className="btn-secundario btn-chico" onClick={() => setLineas((ls) => [...ls, { productoId: '', cantidad: '1' }])}>
-          + Agregar producto
-        </button>
-        <p className="total-compra">
-          Total a precio de lista: <strong>{dinero(total, moneda)}</strong>
-        </p>
-
-        <Mensaje tipo="error">{error}</Mensaje>
-        <div className="acciones-form">
-          <button type="submit" className="btn-primario">
-            Calcular {modalidad === 'CUOTAS' ? 'plan de pagos' : 'interés'}
+              </div>
+            );
+          })}
+          <button type="button" className="btn-secundario btn-chico" style={{ marginTop: 16 }} onClick={() => setLineas((ls) => [...ls, { productoId: '', cantidad: '1' }])}>
+            <Plus size={16} aria-hidden="true" /> Agregar producto
           </button>
         </div>
+
+        <aside className="pegajoso">
+          <Boleta
+            numero="PRE-CUENTA"
+            referencia={modalidad === 'CUOTAS' ? `${nCuotas} CUOTAS` : 'FIN DE MES'}
+            titulo={cliente ? `${cliente.nombres} ${cliente.apellidos}` : 'Elija un cliente'}
+            subtitulo={cuenta.datos ? `Crédito disponible: ${dinero(cuenta.datos.disponible, moneda)}` : 'La cuenta se arma mientras agrega productos'}
+            lineas={lineasPrecuenta.length ? lineasPrecuenta : [{ concepto: 'Sin productos todavía', monto: 0 }]}
+            totalEtiqueta="Precio de lista"
+            total={total}
+            moneda={moneda}
+          >
+            <button type="submit" className={simulacion ? 'btn-secundario' : 'btn-primario'} disabled={!clienteId || !lineasPrecuenta.length || excede}>
+              {simulacion ? 'Volver a calcular' : `Calcular ${modalidad === 'CUOTAS' ? 'plan de pagos' : 'interés'}`}
+            </button>
+          </Boleta>
+          {excede && <Mensaje tipo="error">La compra supera el crédito disponible del cliente.</Mensaje>}
+          <Mensaje tipo="error">{error}</Mensaje>
+        </aside>
       </form>
 
       {simulacion && (
         <section className="panel-formulario">
           <h2>Revise antes de confirmar</h2>
-          <ResumenCompra c={simulacion} moneda={moneda} />
+          <ResumenCompra c={simulacion} moneda={moneda} emitida />
           <div className="acciones-form">
             <button className="btn-secundario" onClick={invalidar}>
               Modificar
             </button>
             <button className="btn-primario" onClick={confirmar} disabled={enviando}>
-              {enviando ? 'Registrando…' : 'Confirmar compra'}
+              {enviando ? 'Apuntando…' : 'Confirmar y apuntar'}
             </button>
           </div>
         </section>

@@ -1,11 +1,75 @@
+/* Fuentes servidas por la propia app (variables: un archivo por subconjunto cubre todos los pesos). */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fuentes/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fuentes/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fuentes/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Mundo visual: talonario de boletas.
+ * Carbón violeta para la navegación, papel blanco para las boletas y el rojo de numeración
+ * como único acento (acción principal y estado vencido).
+ */
 :root {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  font-size: 15px;
-  line-height: 1.45;
-  color: #1f2937;
-  background: #f4f7fb;
+  --carbon: #2f2a6b;
+  --carbon-hondo: #221e52;
+  --carbon-medio: #4a4590;
+  --carbon-tinte: #ecebf7;
+  --carbon-tinte-2: #e0def2;
+  --sobre-carbon: #e4e2f6;
+  --sobre-carbon-tenue: #b3aee0;
+
+  --rojo: #c8102e;
+  --rojo-hondo: #a10c24;
+  --rojo-tinte: #fcebee;
+
+  --fondo: #f3f3f7;
+  --papel: #ffffff;
+  --tinta: #17171c;
+  --tinta-2: #45425a;
+  --tinta-3: #5f5c74;
+  --linea: #dddbe9;
+  --linea-fuerte: #b9b5cf;
+
+  --texto: 'Archivo', system-ui, sans-serif;
+  --cifra: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radio: 10px;
+  --radio-papel: 6px;
+  --sombra-papel: 0 1px 0 var(--linea), 0 12px 26px -18px rgb(34 30 82 / 0.45);
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--fondo);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  accent-color: var(--carbon);
+  caret-color: var(--carbon);
 }
 
 * {
@@ -14,6 +78,7 @@
 
 body {
   margin: 0;
+  background: var(--fondo);
 }
 
 #root {
@@ -23,15 +88,55 @@ body {
 h1,
 h2,
 h3 {
-  color: #1f2937;
+  margin: 0;
+  color: var(--tinta);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
 }
 
 a {
-  color: #1976d2;
+  color: var(--carbon);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--carbon-hondo);
+  text-decoration-thickness: 2px;
 }
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--carbon);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--carbon-medio);
+  outline-offset: 2px;
+}
+
+/* Barras de desplazamiento con los colores del talonario. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea-fuerte) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

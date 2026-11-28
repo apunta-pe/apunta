@@ -47,3 +47,9 @@ export function ahoraLima(): string {
 }
 
 export const hoyLima = () => ahoraLima().slice(0, 10);
+
+/** Número de serie al estilo del talonario: N.º 001-000123. */
+export const serie = (id: number, talonario = 1) => `N.º ${String(talonario).padStart(3, '0')}-${String(id).padStart(6, '0')}`;
+
+/** Estado visible de un listado: pendiente, vencido (pasó su fecha de pago) o pagado. */
+export const estadoListado = (l: { estado: string; fechaPago: string }) => (l.estado === 'PENDIENTE' && l.fechaPago < hoyLima() ? 'VENCIDO' : l.estado);

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Package, Plus } from 'lucide-react';
 import { api } from '../api';
 import { Campo, Cargando, Insignia, Mensaje } from '../componentes/Campo';
 import { dinero, nombreModalidad } from '../formato';
@@ -66,7 +67,7 @@ export function Productos() {
       <div className="titulo-pagina">
         <h1>Productos y servicios</h1>
         <button className="btn-primario" onClick={() => abrir()}>
-          + Nuevo producto
+          <Plus size={18} aria-hidden="true" /> Nuevo producto
         </button>
       </div>
       <Mensaje tipo="ok">{msg.ok}</Mensaje>
@@ -149,7 +150,7 @@ export function Productos() {
                 )}
                 {datos?.map((p) => (
                   <tr key={p.id}>
-                    <td className="celda-imagen">{p.imagenUrl ? <img src={p.imagenUrl} alt="" /> : <span className="sin-imagen">▣</span>}</td>
+                    <td className="celda-imagen">{p.imagenUrl ? <img src={p.imagenUrl} alt="" /> : <span className="sin-imagen"><Package size={20} aria-hidden="true" /></span>}</td>
                     <td>
                       <strong>{p.nombre}</strong>
                       <small className="secundario">{[p.marca, p.proveedor].filter(Boolean).join(' · ')}</small>
