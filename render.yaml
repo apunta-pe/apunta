@@ -5,6 +5,7 @@ services:
     runtime: node
     rootDir: backend
     plan: free
+    region: virginia # la misma región que la base de datos en Neon
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health

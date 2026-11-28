@@ -10,7 +10,7 @@ Tres servicios gratuitos. El despliegue se hace con el equipo; esta guía es el 
 
 ## 1. Base de datos (Neon)
 
-1. Crear un proyecto en Neon, región más cercana (São Paulo o us-east).
+1. Crear un proyecto en Neon en la región **AWS US East 1 (N. Virginia)**, la misma del backend en `render.yaml`.
 2. Copiar la **connection string** (`postgresql://…?sslmode=require`).
 3. No hace falta crear tablas: el backend aplica las migraciones de `backend/drizzle/` al arrancar.
 
