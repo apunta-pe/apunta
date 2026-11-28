@@ -46,6 +46,8 @@ export function cargarEntorno(): void {
 export async function conectar(url = process.env.DATABASE_URL ?? './.datos'): Promise<Conexion> {
   if (/^postgres(ql)?:\/\//.test(url)) {
     const pool = new pg.Pool({ connectionString: url });
+    // Neon corta las conexiones inactivas; sin este manejador, ese corte detendría el servidor.
+    pool.on('error', (e) => console.error('Conexión inactiva cerrada por la base de datos:', e.message));
     const db = drizzlePg(pool, { schema: esquema });
     await migratePg(db, { migrationsFolder: CARPETA_MIGRACIONES });
     return { db: db as unknown as BaseDeDatos, cerrar: () => pool.end() };
