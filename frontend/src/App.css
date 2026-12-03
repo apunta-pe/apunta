@@ -1112,6 +1112,31 @@ tfoot td {
   font-size: 44px;
 }
 
+.login-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.login-conocer {
+  color: var(--sobre-carbon);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--sobre-carbon-tenue);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.login-conocer:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
 .login-lema {
   font-size: 30px;
   font-weight: 700;
