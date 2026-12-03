@@ -4,6 +4,9 @@ import { Boleta } from '../componentes/Boleta';
 import { Campo, Mensaje } from '../componentes/Campo';
 import { useSesion } from '../sesion';
 
+/** Página de presentación pública (repositorio apunta-pe/apunta-landing, publicada con GitHub Pages). */
+const PAGINA_PRESENTACION = 'https://apunta-pe.github.io/apunta-landing/';
+
 export function Login() {
   const { usuario, iniciarSesion } = useSesion();
   const navegar = useNavigate();
@@ -31,8 +34,13 @@ export function Login() {
   return (
     <div className="login">
       <section className="login-lado">
-        <div className="marca">
-          <strong>Apunta</strong>
+        <div className="login-cabecera">
+          <div className="marca">
+            <strong>Apunta</strong>
+          </div>
+          <a className="login-conocer" href={PAGINA_PRESENTACION}>
+            ← Conozca Apunta
+          </a>
         </div>
         <p className="login-lema">El cuaderno de fiados de tu negocio, con intereses calculados al día.</p>
         <div className="login-ejemplo" aria-hidden="true">
