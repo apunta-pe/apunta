@@ -1,5 +1,6 @@
 import { createServer } from 'node:net';
 import { crearApp } from './app.js';
+import { crearEnviadorCorreo } from './comun/correo.js';
 import { problemasDeProduccion } from './comun/entorno.js';
 import { cargarEntorno, conectar } from './db/conexion.js';
 import { asegurarAdministrador } from './modulos/auth/index.js';
@@ -47,8 +48,11 @@ for (const senal of ['SIGINT', 'SIGTERM'] as const) {
 }
 
 // Primer arranque: crea el administrador del sistema con las credenciales del .env.
-await asegurarAdministrador(db, process.env.ADMIN_USERNAME ?? 'admin', process.env.ADMIN_PASSWORD ?? 'admin123');
+await asegurarAdministrador(db, process.env.ADMIN_USERNAME ?? 'admin', process.env.ADMIN_PASSWORD ?? 'admin123', process.env.ADMIN_CORREO);
 
-crearApp(db).listen(PORT, () => {
+const correo = crearEnviadorCorreo();
+if (!correo) console.warn('Correo sin configurar (BREVO_API_KEY y CORREO_REMITENTE): el ingreso no pedirá código.');
+
+crearApp(db, { correo }).listen(PORT, () => {
   console.log(`Apunta API escuchando en http://localhost:${PORT}`);
 });

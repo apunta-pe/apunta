@@ -63,7 +63,9 @@ export function crearRutasTiendas(db: BaseDeDatos): Router {
         .insert(tiendas)
         .values({ ruc: d.ruc, razonSocial: d.razonSocial, giro: d.giro, direccion: d.direccion, telefono: d.telefono, moneda: d.moneda })
         .returning();
-      await tx.insert(usuarios).values({ username: d.administrador.username, passwordHash, rol: 'ADMIN_TIENDA', tiendaId: t.id });
+      await tx
+        .insert(usuarios)
+        .values({ username: d.administrador.username, passwordHash, rol: 'ADMIN_TIENDA', tiendaId: t.id, correo: d.administrador.correo ?? null });
       await registrarEnBitacora(tx, { usuario: req.usuario, tiendaId: t.id, operacion: 'CREAR', entidad: 'tienda', entidadId: t.id, detalle: { ruc: t.ruc } });
       return t;
     });

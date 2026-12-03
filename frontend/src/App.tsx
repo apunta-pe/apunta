@@ -14,6 +14,7 @@ import { Login } from './paginas/Login';
 import { NuevaCompra } from './paginas/NuevaCompra';
 import { Pagos } from './paginas/Pagos';
 import { Productos } from './paginas/Productos';
+import { Recuperar } from './paginas/Recuperar';
 import { Tiendas } from './paginas/Tiendas';
 import { useSesion } from './sesion';
 import type { Rol } from './tipos';
@@ -35,6 +36,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/recuperar" element={<Recuperar />} />
       <Route element={usuario ? <Layout /> : <Navigate to="/login" replace />}>
         <Route path="/" element={<Inicio />} />
         <Route path="/ayuda" element={<AyudaPagina />} />

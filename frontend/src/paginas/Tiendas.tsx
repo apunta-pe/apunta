@@ -5,7 +5,7 @@ import { Campo, Cargando, Insignia, Mensaje } from '../componentes/Campo';
 import type { Tienda } from '../tipos';
 import { useCarga } from '../useCarga';
 
-const vacia = { ruc: '', razonSocial: '', giro: 'Bodega', direccion: '', telefono: '', moneda: 'PEN', username: '', password: '' };
+const vacia = { ruc: '', razonSocial: '', giro: 'Bodega', direccion: '', telefono: '', moneda: 'PEN', username: '', password: '', correo: '' };
 const giros = ['Bodega', 'Minimarket', 'Panadería', 'Carnicería', 'Pollería', 'Pescadería', 'Frutería', 'Bazar', 'Licorería', 'Peluquería', 'Spa', 'Otro'];
 
 export function Tiendas() {
@@ -41,7 +41,7 @@ export function Tiendas() {
           ...datosTienda,
           ruc: form.ruc,
           moneda: form.moneda,
-          administrador: { username: form.username, password: form.password },
+          administrador: { username: form.username, password: form.password, correo: form.correo },
         });
       setAbierto(false);
       setMsg({ error: '', ok: editando ? 'Tienda actualizada.' : `Tienda registrada. Su administrador ya puede ingresar como "${form.username}".` });
@@ -109,6 +109,9 @@ export function Tiendas() {
                 </Campo>
                 <Campo etiqueta="Clave del administrador" ayuda="Clave inicial, de al menos 8 caracteres. Entréguela al dueño de la tienda.">
                   <input type="password" value={form.password} onChange={(e) => cambiar('password', e.target.value)} autoComplete="new-password" required />
+                </Campo>
+                <Campo etiqueta="Correo del administrador" ayuda="Correo del dueño de la tienda. Ahí le llega el código de 6 dígitos cada vez que ingresa y el código para cambiar su clave.">
+                  <input type="email" value={form.correo} onChange={(e) => cambiar('correo', e.target.value)} autoComplete="off" required />
                 </Campo>
               </>
             )}

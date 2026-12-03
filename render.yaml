@@ -22,3 +22,9 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+      - key: ADMIN_CORREO # correo del administrador del sistema (códigos de verificación)
+        sync: false
+      - key: BREVO_API_KEY # clave de la API de Brevo para enviar los códigos por correo
+        sync: false
+      - key: CORREO_REMITENTE # remitente verificado en Brevo
+        sync: false

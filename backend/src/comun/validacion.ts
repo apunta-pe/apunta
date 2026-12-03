@@ -49,4 +49,6 @@ export const esquemaAcceso = z.object({
     .trim()
     .regex(/^[a-zA-Z0-9._-]{4,30}$/, 'El usuario debe tener de 4 a 30 caracteres: letras, números, punto, guion o guion bajo'),
   password: z.string().min(8, 'La clave debe tener al menos 8 caracteres').max(64),
+  // Correo al que llegan los códigos de verificación. Opcional para no romper integraciones antiguas.
+  correo: z.string().trim().toLowerCase().email('Ingrese un correo válido').max(120).optional(),
 });

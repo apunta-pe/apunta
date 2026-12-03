@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { ErrorHttp } from '../../comun/errores.js';
-import { aSesion, type UsuarioRepositorio, type UsuarioSesion } from './auth.tipos.js';
+import { aSesion, type Usuario, type UsuarioRepositorio, type UsuarioSesion } from './auth.tipos.js';
 import { firmarToken } from './jwt.js';
 
 const COSTO_BCRYPT = 10;
@@ -13,11 +13,8 @@ export function hashearClave(clave: string): Promise<string> {
   return bcrypt.hash(clave, COSTO_BCRYPT);
 }
 
-export async function iniciarSesion(
-  repo: UsuarioRepositorio,
-  username: string,
-  clave: string,
-): Promise<{ token: string; usuario: UsuarioSesion }> {
+/** Comprueba usuario y clave. Devuelve el usuario completo (con su correo) o lanza 401. */
+export async function validarCredenciales(repo: UsuarioRepositorio, username: string, clave: string): Promise<Usuario> {
   const usuario = await repo.buscarPorUsername(username);
   const claveCorrecta = await bcrypt.compare(clave, usuario?.passwordHash ?? HASH_SEÑUELO);
 
@@ -25,7 +22,19 @@ export async function iniciarSesion(
   if (!usuario || !claveCorrecta || usuario.estado !== 'ACTIVO') {
     throw new ErrorHttp(401, 'Usuario o clave incorrectos');
   }
+  return usuario;
+}
 
+/** Abre la sesión: el token firmado y los datos públicos del usuario. */
+export function abrirSesion(usuario: Usuario): { token: string; usuario: UsuarioSesion } {
   const sesion = aSesion(usuario);
   return { token: firmarToken(sesion), usuario: sesion };
+}
+
+export async function iniciarSesion(
+  repo: UsuarioRepositorio,
+  username: string,
+  clave: string,
+): Promise<{ token: string; usuario: UsuarioSesion }> {
+  return abrirSesion(await validarCredenciales(repo, username, clave));
 }

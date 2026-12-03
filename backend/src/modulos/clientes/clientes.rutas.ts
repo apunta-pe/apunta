@@ -125,7 +125,9 @@ export function crearRutasClientes(db: BaseDeDatos): Router {
     const cliente = await db.transaction(async (tx) => {
       const [c] = await tx.insert(clientes).values({ ...d, tiendaId, moneda: tienda.moneda }).returning({ id: clientes.id });
       if (acceso && passwordHash) {
-        await tx.insert(usuarios).values({ username: acceso.username, passwordHash, rol: 'CLIENTE', tiendaId, clienteId: c.id });
+        await tx
+          .insert(usuarios)
+          .values({ username: acceso.username, passwordHash, rol: 'CLIENTE', tiendaId, clienteId: c.id, correo: acceso.correo ?? null });
       }
       await registrarEnBitacora(tx, { usuario: req.usuario, operacion: 'CREAR', entidad: 'cliente', entidadId: c.id });
       return c;
