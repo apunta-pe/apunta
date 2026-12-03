@@ -12,6 +12,7 @@
     "db:generar": "drizzle-kit generate",
     "db:sembrar": "tsx src/db/sembrar.ts",
     "db:sembrar:neon": "tsx src/db/sembrar-neon.ts",
+    "db:demo:neon": "tsx src/db/demo-neon.ts",
     "typecheck": "tsc -p tsconfig.check.json",
     "sembrar:produccion": "node dist/db/sembrar.js"
   },

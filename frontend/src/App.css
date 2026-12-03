@@ -1112,6 +1112,47 @@ tfoot td {
   font-size: 44px;
 }
 
+.login-enlaces {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.login-enlaces a,
+.btn-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--carbon);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.btn-enlace:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.login-codigo {
+  font-family: var(--cifra);
+  font-size: 26px !important;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.login-solo {
+  grid-template-columns: 1fr;
+}
+
 .login-cabecera {
   display: flex;
   align-items: center;

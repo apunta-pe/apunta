@@ -42,7 +42,7 @@ export async function api<T>(ruta: string, metodo: Metodo = 'GET', cuerpo?: unkn
   }
   const datos = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401 && token && ruta !== '/auth/login') alExpirarSesion?.();
+    if (res.status === 401 && token && !ruta.startsWith('/auth/')) alExpirarSesion?.();
     throw new ErrorApi(res.status, datos.error ?? `Error ${res.status}`);
   }
   return datos as T;

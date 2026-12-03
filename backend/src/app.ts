@@ -4,12 +4,14 @@ import { eq } from 'drizzle-orm';
 import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import { registrarEnBitacora } from './comun/bitacora.js';
+import { crearEnviadorCorreo, type EnviadorCorreo } from './comun/correo.js';
 import { manejadorDeErrores } from './comun/errores.js';
 import type { BaseDeDatos } from './db/conexion.js';
 import { tiendas } from './db/esquema.js';
 import { ahoraLima } from './finanzas/fechas.js';
 import { crearRutasBitacora, crearRutasCreditos, crearRutasMiCuenta, type Reloj } from './modulos/creditos/creditos.rutas.js';
 import { crearRutasAuth, UsuariosDb } from './modulos/auth/index.js';
+import { Codigos } from './modulos/auth/codigos.js';
 import { crearRutasClientes } from './modulos/clientes/clientes.rutas.js';
 import { crearRutasProductos } from './modulos/productos/productos.rutas.js';
 import { crearRutasTiendas } from './modulos/tiendas/tiendas.rutas.js';
@@ -19,9 +21,14 @@ export interface OpcionesApp {
   reloj?: Reloj;
   /** Intentos de inicio de sesión permitidos por IP cada 15 minutos (contra ataques de fuerza bruta). */
   intentosLogin?: number;
+  /**
+   * Envío de los códigos por correo. Por defecto, según el entorno (Brevo, la consola en desarrollo
+   * o null en producción sin configurar). null apaga la verificación por correo.
+   */
+  correo?: EnviadorCorreo | null;
 }
 
-export function crearApp(db: BaseDeDatos, { reloj = ahoraLima, intentosLogin = 10 }: OpcionesApp = {}) {
+export function crearApp(db: BaseDeDatos, { reloj = ahoraLima, intentosLogin = 10, correo = crearEnviadorCorreo() }: OpcionesApp = {}) {
   const app = express();
 
   // Detrás del proxy de Render, para que el límite de intentos use la IP real del cliente.
@@ -46,8 +53,9 @@ export function crearApp(db: BaseDeDatos, { reloj = ahoraLima, intentosLogin = 1
     res.json({ status: 'ok', servicio: 'apunta-backend' });
   });
 
+  // Límite contra fuerza bruta en todo lo que pide una clave o un código.
   app.use(
-    '/api/auth/login',
+    ['/api/auth/login', '/api/auth/verificar', '/api/auth/reenviar', '/api/auth/recuperar', '/api/auth/restablecer'],
     rateLimit({
       windowMs: 15 * 60 * 1000,
       limit: intentosLogin,
@@ -60,8 +68,11 @@ export function crearApp(db: BaseDeDatos, { reloj = ahoraLima, intentosLogin = 1
   app.use(
     '/api/auth',
     crearRutasAuth(new UsuariosDb(db), {
+      codigos: correo ? new Codigos(db, correo) : null,
       alIniciarSesion: (usuario) =>
         registrarEnBitacora(db, { usuario, operacion: 'INICIAR_SESION', entidad: 'usuario', entidadId: usuario.id }),
+      alCambiarClave: (usuario) =>
+        registrarEnBitacora(db, { usuario, operacion: 'CAMBIAR_CLAVE', entidad: 'usuario', entidadId: usuario.id }),
       tiendaDe: async (usuario) => {
         if (!usuario.idTienda) return null;
         const [t] = await db.select({ razonSocial: tiendas.razonSocial, moneda: tiendas.moneda }).from(tiendas).where(eq(tiendas.id, usuario.idTienda));

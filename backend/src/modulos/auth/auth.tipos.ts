@@ -12,6 +12,8 @@ export interface Usuario {
   estado: EstadoUsuario;
   idTienda: number | null;
   idCliente: number | null;
+  /** Correo para los códigos de verificación; sin correo, el ingreso no pide código. */
+  correo: string | null;
 }
 
 /** Datos del usuario que viajan en el token y que la API puede devolver (sin la clave). */
@@ -29,6 +31,8 @@ export interface UsuarioSesion {
  */
 export interface UsuarioRepositorio {
   buscarPorUsername(username: string): Promise<Usuario | null>;
+  buscarPorId(id: number): Promise<Usuario | null>;
+  cambiarClave(id: number, passwordHash: string): Promise<void>;
 }
 
 export function aSesion(u: Usuario): UsuarioSesion {

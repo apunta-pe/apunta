@@ -76,6 +76,23 @@ export const usuarios = pgTable('usuarios', {
   estado: estado(),
   tiendaId: integer('tienda_id').references(() => tiendas.id),
   clienteId: integer('cliente_id').references(() => clientes.id),
+  // Correo al que llegan los códigos de verificación y de cambio de clave.
+  correo: varchar('correo', { length: 120 }),
+  creadoEn: creadoEn(),
+});
+
+/**
+ * Códigos de un solo uso enviados por correo: verificar un inicio de sesión (INGRESO) o
+ * restablecer la clave (CLAVE). Se guarda solo el hash; vencen a los 10 minutos.
+ */
+export const codigosVerificacion = pgTable('codigos_verificacion', {
+  id: serial('id').primaryKey(),
+  usuarioId: integer('usuario_id').notNull().references(() => usuarios.id),
+  proposito: varchar('proposito', { length: 10 }).notNull(), // INGRESO | CLAVE
+  codigoHash: text('codigo_hash').notNull(),
+  intentos: integer('intentos').notNull().default(0),
+  expiraEn: timestamp('expira_en', { mode: 'string' }).notNull(),
+  usadoEn: timestamp('usado_en', { mode: 'string' }),
   creadoEn: creadoEn(),
 });
 

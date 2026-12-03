@@ -29,6 +29,7 @@ const vacio = {
   conAcceso: false,
   username: '',
   password: '',
+  correo: '',
 };
 type Form = typeof vacio;
 
@@ -74,7 +75,7 @@ function aCuerpo(f: Form, nuevo: boolean) {
     horaCorte: f.horaCorte,
     diaPago: Number(f.diaPago),
     pactoCapitalizacion: f.pactoCapitalizacion,
-    ...(nuevo && f.conAcceso ? { acceso: { username: f.username, password: f.password } } : {}),
+    ...(nuevo && f.conAcceso ? { acceso: { username: f.username, password: f.password, correo: f.correo } } : {}),
   };
 }
 
@@ -229,6 +230,9 @@ export function Clientes() {
                     </Campo>
                     <Campo etiqueta="Clave" ayuda="Clave inicial del cliente, de al menos 8 caracteres.">
                       <input type="password" value={form.password} onChange={(e) => cambiar('password', e.target.value)} autoComplete="new-password" required />
+                    </Campo>
+                    <Campo etiqueta="Correo" ayuda="Correo del cliente. Ahí le llega el código de 6 dígitos cada vez que ingresa y el código para cambiar su clave.">
+                      <input type="email" value={form.correo} onChange={(e) => cambiar('correo', e.target.value)} autoComplete="off" required />
                     </Campo>
                   </>
                 )}
